@@ -20,7 +20,9 @@
 
   // Reading text stays on the device's own face; the chalk voice (headings,
   // anything written on a board) is LXGW WenKai TC, self-hosted (App.vue).
-  --font: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue',
+  // Keep 'Noto Sans TC' out of --font: only its 900 weight is bundled, so on
+  // Windows (no PingFang) every paragraph would fall through to the Black face.
+  --font: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Helvetica Neue',
     Arial, sans-serif;
   --font-chalk: 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'DFKai-SB', serif;
   --font-display: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
