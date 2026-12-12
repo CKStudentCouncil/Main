@@ -1,0 +1,41 @@
+{
+  "name": "cksc-main",
+  "version": "0.1.0",
+  "description": "臺北市立建國高級中學班聯會官方網站",
+  "productName": "建中班聯會",
+  "author": "ChrisSun0731",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build && node scripts/spa-fallback.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-cksc-main \"node --test tests/firestore.rules.test.mjs\"",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes --project cksc-main",
+    "deploy:storage": "firebase deploy --only storage --project cksc-main",
+    "postinstall": "quasar prepare"
+  },
+  "dependencies": {
+    "@fontsource/lxgw-wenkai-tc": "^5.3.2",
+    "@fontsource/noto-sans-tc": "^5.3.2",
+    "@quasar/extras": "^2.1.0",
+    "firebase": "^13.5.0",
+    "quasar": "^2.36.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@quasar/app-vite": "^3.10.4",
+    "@types/node": "^24.0.0",
+    "autoprefixer": "^10.4.21",
+    "postcss-pxtorem": "^6.1.0",
+    "sass-embedded": "^1.109.0",
+    "typescript": "~6.0.3",
+    "vue-tsc": "^3.4.1"
+  },
+  "engines": {
+    "node": "^24 || ^22",
+    "npm": ">= 10"
+  }
+}

@@ -1,0 +1,32 @@
+// Magnet sizes; a glyph tile is the bare icon in the tint.
+.tile {
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+}
+
+.tile--glyph {
+  display: inline-grid;
+  place-items: center;
+  color: var(--tint);
+  font-size: calc(var(--s) * 0.8);
+
+  :deep(.q-icon) {
+    font-size: inherit;
+  }
+}
+
+.tile--xs {
+  --s: 12px;
+}
+
+.tile--sm {
+  --s: 18px;
+}
+
+
+
+
+.tile--glyph.tile--sm {
+  --s: 24px;
+}

@@ -1,0 +1,23 @@
+@use '../tokens' as *;
+
+.filters {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  @include regular {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.date {
+  @include compact {
+    display: none;
+  }
+}
+
+// With a single kind there are no chips; keep the term picker on the right.
+.term-filter {
+  grid-column: -2;
+}

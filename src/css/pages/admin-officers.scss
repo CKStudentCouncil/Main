@@ -1,0 +1,53 @@
+@use '../tokens' as *;
+
+.intro {
+  margin: -16px 0 24px;
+}
+
+.units {
+  display: grid;
+  gap: 24px;
+
+  @include wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.unit-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.unit-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.position {
+  flex: none;
+  width: 5.5em;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.gap {
+  margin-top: 24px;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.form-row > label {
+  width: 72px;
+}
+
+.field-error {
+  padding-left: 0;
+  margin-top: 16px;
+}

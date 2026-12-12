@@ -1,0 +1,73 @@
+@use '../tokens' as *;
+
+.layout {
+  display: grid;
+  gap: 32px;
+
+  @include wide {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+.form-row > label {
+  width: 92px;
+}
+
+.grow {
+  flex: 1 !important;
+  width: auto !important;
+}
+
+.gap {
+  margin-top: 28px;
+}
+
+.submit {
+  margin-top: 24px;
+  min-height: 50px;
+}
+
+.sent {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.sent-icon {
+  font-size: 52px;
+  color: var(--success);
+}
+
+.mine-row {
+  align-items: flex-start;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.mine-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reply {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--fill);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line;
+
+  strong {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-bottom: 2px;
+  }
+}

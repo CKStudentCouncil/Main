@@ -1,0 +1,127 @@
+import type { RouteRecordRaw } from 'vue-router';
+import type { Role } from 'src/types/models';
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    title?: string;
+    /** Requires a staff account at or above this role. */
+    role?: Role;
+    /** Active bottom-tab / nav key for public pages. */
+    tab?: 'home' | 'news' | 'events' | 'org' | 'finance' | 'publications';
+  }
+}
+
+const routes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    component: () => import('layouts/MainLayout.vue'),
+    children: [
+      { path: '', name: 'home', component: () => import('pages/HomePage.vue'), meta: { tab: 'home' } },
+      // Announcements are not used for now; old links land on the home page.
+      // { path: 'news', name: 'news', component: () => import('pages/NewsPage.vue'), meta: { title: '公告', tab: 'news' } },
+      // {
+      //   path: 'news/:id',
+      //   name: 'news-detail',
+      //   component: () => import('pages/NewsDetailPage.vue'),
+      //   meta: { title: '公告', tab: 'news' },
+      // },
+      { path: 'news/:id?', redirect: { name: 'home' } },
+      { path: 'events', name: 'events', component: () => import('pages/EventsPage.vue'), meta: { title: '活動', tab: 'events' } },
+      { path: 'org', name: 'org', component: () => import('pages/OrgPage.vue'), meta: { title: '組織', tab: 'org' } },
+      { path: 'org/:unit', name: 'unit', component: () => import('pages/UnitPage.vue'), meta: { tab: 'org' } },
+      {
+        path: 'officers',
+        name: 'officers',
+        component: () => import('pages/OfficersPage.vue'),
+        meta: { title: '幹部名單', tab: 'org' },
+      },
+      {
+        path: 'finance',
+        name: 'finance',
+        component: () => import('pages/DocumentsPage.vue'),
+        props: { shelf: 'finance' },
+        meta: { title: '預決算', tab: 'finance' },
+      },
+      {
+        path: 'publications',
+        name: 'publications',
+        component: () => import('pages/DocumentsPage.vue'),
+        props: { shelf: 'publications' },
+        meta: { title: '刊物', tab: 'publications' },
+      },
+      // Old combined page; keep shared links working.
+      { path: 'documents', redirect: { name: 'finance' } },
+      { path: 'complaint', name: 'complaint', component: () => import('pages/ComplaintPage.vue'), meta: { title: '申訴窗口' } },
+      { path: ':catchAll(.*)*', name: 'not-found', component: () => import('pages/NotFoundPage.vue'), meta: { title: '找不到頁面' } },
+    ],
+  },
+  {
+    path: '/admin/login',
+    name: 'admin-login',
+    component: () => import('pages/admin/AdminLoginPage.vue'),
+    meta: { title: '幹部登入' },
+  },
+  {
+    path: '/admin',
+    component: () => import('layouts/AdminLayout.vue'),
+    meta: { role: 'admin' },
+    children: [
+      { path: '', name: 'admin', component: () => import('pages/admin/AdminHomePage.vue'), meta: { title: '總覽' } },
+      // Announcements are not used for now.
+      // {
+      //   path: 'announcements',
+      //   name: 'admin-announcements',
+      //   component: () => import('pages/admin/AdminAnnouncementsPage.vue'),
+      //   meta: { title: '公告' },
+      // },
+      // {
+      //   path: 'announcements/:id',
+      //   name: 'admin-announcement',
+      //   component: () => import('pages/admin/AdminAnnouncementEditPage.vue'),
+      //   meta: { title: '編輯公告' },
+      // },
+      { path: 'events', name: 'admin-events', component: () => import('pages/admin/AdminEventsPage.vue'), meta: { title: '活動' } },
+      {
+        path: 'finance',
+        name: 'admin-finance',
+        component: () => import('pages/admin/AdminDocumentsPage.vue'),
+        props: { shelf: 'finance' },
+        meta: { title: '預決算' },
+      },
+      {
+        path: 'publications',
+        name: 'admin-publications',
+        component: () => import('pages/admin/AdminDocumentsPage.vue'),
+        props: { shelf: 'publications' },
+        meta: { title: '刊物' },
+      },
+      { path: 'documents', redirect: { name: 'admin-finance' } },
+      {
+        path: 'officers',
+        name: 'admin-officers',
+        component: () => import('pages/admin/AdminOfficersPage.vue'),
+        meta: { title: '幹部名單' },
+      },
+      {
+        path: 'complaints',
+        name: 'admin-complaints',
+        component: () => import('pages/admin/AdminComplaintsPage.vue'),
+        meta: { title: '申訴' },
+      },
+      {
+        path: 'accounts',
+        name: 'admin-accounts',
+        component: () => import('pages/admin/AdminAccountsPage.vue'),
+        meta: { title: '帳號', role: 'super_admin' },
+      },
+      {
+        path: 'settings',
+        name: 'admin-settings',
+        component: () => import('pages/admin/AdminSettingsPage.vue'),
+        meta: { title: '網站設定', role: 'super_admin' },
+      },
+    ],
+  },
+];
+
+export default routes;

@@ -1,0 +1,372 @@
+@use '../tokens' as *;
+
+.site {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  // Full-bleed bands break out of the container; never let that scroll sideways.
+  overflow-x: clip;
+}
+
+main {
+  flex: 1;
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+    box-shadow: var(--shadow-sheet);
+  }
+}
+
+// ------------------------------------------------------------------ header
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding-top: env(safe-area-inset-top);
+  color: #fff;
+  // A soft shade keeps white type legible over the brightest sky in a photo.
+  background: linear-gradient(rgba(30, 20, 36, 0.5), rgba(30, 20, 36, 0));
+  transition:
+    background-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+
+  &.is-solid {
+    background-color: var(--board-deep);
+    box-shadow: 0 4px 18px rgba(30, 20, 36, 0.28);
+  }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--header-h);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  color: #fff;
+  text-decoration: none;
+
+  @include hover {
+    text-decoration: none;
+  }
+}
+
+.brand-logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+
+  @include regular {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.brand-name {
+  font-family: var(--font-chalk);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+
+  @include regular {
+    font-size: 23px;
+  }
+}
+
+.top-nav {
+  display: none;
+
+  @include regular {
+    display: flex;
+    gap: 6px;
+    margin-right: 10px;
+  }
+}
+
+.top-link {
+  position: relative;
+  padding: 8px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  transition: color 0.2s;
+
+  // The current page is underlined in gold chalk.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 1px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--term-gold);
+    transform: scaleX(0) rotate(-1.5deg);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  @include hover {
+    color: #fff;
+    text-decoration: none;
+
+    &::after {
+      transform: scaleX(0.5) rotate(-1.5deg);
+    }
+  }
+
+  &[aria-current='page'] {
+    color: #fff;
+
+    &::after {
+      transform: scaleX(1) rotate(-1.5deg);
+    }
+  }
+}
+
+.complaint-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  background: var(--term-gold);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color 0.2s;
+
+  @include hover {
+    background: var(--term-gold-hover);
+    text-decoration: none;
+  }
+
+  @include regular {
+    min-height: 40px;
+    padding: 0 20px;
+    font-size: 16px;
+  }
+}
+
+.menu-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  .q-icon {
+    font-size: 28px;
+  }
+
+  @include regular {
+    display: none;
+  }
+}
+
+// ------------------------------------------------------------ phone menu
+// The whole menu is a board: links written in chalk.
+
+.site-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  padding-top: calc(var(--header-h) + env(safe-area-inset-top) + 12px);
+  overflow-y: auto;
+  animation: menu-in 0.35s var(--ease-out);
+
+  @include regular {
+    display: none;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.menu-ghost {
+  right: -90px;
+  bottom: 20px;
+  width: 420px;
+  opacity: 0.22;
+}
+
+.menu-inner {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  padding-bottom: 48px;
+}
+
+.menu-link {
+  padding: 8px 0;
+  font-family: var(--font-chalk);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+
+  &[aria-current='page'] {
+    color: var(--term-gold) !important;
+  }
+}
+
+.menu-head {
+  margin-top: 28px;
+  padding-top: 18px;
+  width: 100%;
+  border-top: 2px solid var(--chalk-line);
+  font-size: 14px;
+  color: var(--chalk-2);
+}
+
+.menu-systems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  width: 100%;
+  margin-top: 10px;
+
+  a {
+    padding: 6px 0;
+    font-size: 16px;
+  }
+}
+
+// ------------------------------------------------------------------ footer
+
+.site-footer {
+  overflow: hidden;
+  background-color: var(--board-deep);
+  padding: 56px 0 calc(48px + env(safe-area-inset-bottom));
+  font-size: 15px;
+
+  @include regular {
+    padding-top: 72px;
+  }
+}
+
+.footer-inner {
+  position: relative;
+  display: grid;
+  gap: 36px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @include regular {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+.footer-id {
+  grid-column: 1 / -1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+
+  @include regular {
+    grid-column: auto;
+  }
+}
+
+.footer-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin-bottom: 8px;
+}
+
+.footer-name {
+  font-family: var(--font-chalk);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.footer-lead {
+  color: var(--chalk-2);
+}
+
+.footer-col {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+
+  // 7px above and below make each link about 36px tall to tap.
+  a {
+    display: block;
+    padding: 7px 0;
+    width: fit-content;
+    color: var(--chalk-2) !important;
+
+    @include hover {
+      color: var(--chalk) !important;
+    }
+  }
+}
+
+.footer-mail {
+  overflow-wrap: anywhere;
+}
+
+.footer-head {
+  margin-bottom: 4px;
+  font-family: var(--font-chalk);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--term-gold);
+}
+
+.footer-legal {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 2px solid var(--chalk-line);
+  font-size: 14px;
+  color: var(--chalk-2);
+
+  a {
+    color: var(--chalk-2) !important;
+  }
+}

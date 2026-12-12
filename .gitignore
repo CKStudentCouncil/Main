@@ -1,0 +1,29 @@
+.DS_Store
+node_modules
+
+# Quasar
+.quasar
+/dist
+/quasar.config.*.temporary.compiled*
+
+# Firebase
+.firebase
+*-debug.log
+firebase-export-*
+
+# Logs
+npm-debug.log*
+
+# Editors
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Local env
+.env
+.env.local*
+
+# Impeccable runtime dirs (config, surfaces and design.json are committed)
+.impeccable/review
+.impeccable/mocks
+.impeccable/config.local.json

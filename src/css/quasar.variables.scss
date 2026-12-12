@@ -1,0 +1,26 @@
+// Quasar Sass variables. The site's own palette lives in app.scss as CSS
+// custom properties; these only keep Quasar components (dialogs, notify) in step.
+// At runtime app.scss points --q-primary/--q-accent at the term tokens; keep
+// $primary, $info and $accent equal to the term's logo colours anyway.
+
+$primary: #775c7f;
+$secondary: #5a4e61;
+$accent: #e3cb80;
+
+$dark: #3b2c42;
+$dark-page: #3b2c42;
+
+$positive: #2e7d4f;
+$negative: #b3261e;
+$info: #775c7f;
+$warning: #9a5b00;
+
+$typography-font-family:
+  -apple-system,
+  BlinkMacSystemFont,
+  'PingFang TC',
+  'Noto Sans TC',
+  'Microsoft JhengHei',
+  'Helvetica Neue',
+  Arial,
+  sans-serif;

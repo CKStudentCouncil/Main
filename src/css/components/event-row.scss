@@ -1,0 +1,95 @@
+@use '../tokens' as *;
+
+.event + .event::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 18px 0 92px;
+  background: var(--rule);
+}
+
+.event-row {
+  align-items: flex-start;
+  gap: 18px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+
+  > .chevron {
+    align-self: center;
+    transition: transform 0.3s var(--ease-out);
+  }
+}
+
+.is-open .chevron {
+  transform: rotate(180deg);
+}
+
+// A tear-off calendar leaf: month on the purple header, the day below.
+.date {
+  flex: none;
+  width: 56px;
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--rule-strong),
+    0 2px 4px rgba(38, 29, 43, 0.08);
+  line-height: 1;
+
+  .month {
+    width: 100%;
+    padding: 4px 0;
+    background: var(--board);
+    color: var(--chalk);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .day {
+    margin-top: 6px;
+    font-family: var(--font-chalk);
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .weekday {
+    margin: 3px 0 6px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+}
+
+.is-past .date {
+  opacity: 0.6;
+}
+
+.event-title {
+  font-weight: 700;
+  @include line-clamp(2);
+}
+
+.unit-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.event-detail {
+  padding: 0 18px 20px 92px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-line;
+}

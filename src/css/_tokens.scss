@@ -1,0 +1,58 @@
+// Shared Sass tokens. Colours are CSS custom properties (app.scss) so they can
+// follow increased contrast (the site is light only); only breakpoints and mixins live here.
+
+$bp-regular: 768px; // phone menu below, top navigation above
+$bp-wide: 1068px;
+$content-width: 980px;
+$reading-width: 680px;
+
+@mixin regular {
+  @media (min-width: $bp-regular) {
+    @content;
+  }
+}
+
+@mixin compact {
+  @media (max-width: ($bp-regular - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: $bp-wide) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+// Hover only where a pointer can hover; touch devices get :active instead.
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+  overflow: hidden;
+}
+
+// The board's painted surface: two faint washes, a 60px grid, the board
+// colour. Used by .board and by the admin sidebar.
+@mixin board-surface {
+  background:
+    radial-gradient(ellipse 60% 55% at 28% 35%, rgba(255, 255, 255, 0.06), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 80% 75%, rgba(255, 255, 255, 0.04), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+    var(--board);
+}

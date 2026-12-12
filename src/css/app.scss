@@ -1,0 +1,1189 @@
+// Global design system for cksc.tw: the classroom front board in the 81st
+// term's colours. A light paper ground for reading, purple chalkboard bands
+// (logo purple, chalk white and logo gold) for identity, paper notices held by
+// branch-coloured magnets. The term colours live in --term-* so the next term
+// can swap them with its own logo.
+@use 'tokens' as *;
+
+// ------------------------------------------------------------------ tokens
+
+:root {
+  // Quasar components read these; point them at the term tokens so a new
+  // term only edits the two values below (and quasar.variables.scss).
+  --q-primary: var(--term-purple);
+  --q-accent: var(--term-gold);
+  --q-info: var(--term-purple);
+  --q-dark: var(--board-deep);
+  --q-dark-page: var(--board-deep);
+
+  color-scheme: light;
+
+  // Reading text stays on the device's own face; the chalk voice (headings,
+  // anything written on a board) is LXGW WenKai TC, self-hosted (App.vue).
+  --font: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-chalk: 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'DFKai-SB', serif;
+  --font-display: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+
+  // Term identity (81st logo). Swap these with the next term's logo.
+  --term-purple: #775c7f;
+  --term-gold: #e3cb80;
+  --term-gold-hover: #ecd894;
+
+  // Board
+  --board: #4a3852;
+  --board-deep: #3b2c42;
+  --chalk: #f4f1ea;
+  --chalk-2: rgba(244, 241, 234, 0.8);
+  --chalk-3: rgba(244, 241, 234, 0.5);
+  --chalk-line: rgba(244, 241, 234, 0.55);
+
+  // Paper
+  --ground: #f4f1ea;
+  --paper: #fdfcf9;
+  --paper-sunk: #ece7df;
+
+  // Ink. ink-2 on --ground is 6.9:1, on --paper 7.6:1.
+  --ink: #261d2b;
+  --ink-2: #5a4e61;
+  --ink-3: #8a7f90;
+  --rule: rgba(38, 29, 43, 0.12);
+  --rule-strong: rgba(38, 29, 43, 0.24);
+
+  // Interactive tint: the logo purple, 5.1:1 on --ground, 5.7:1 on --paper.
+  --tint: var(--term-purple);
+  --tint-hover: color-mix(in srgb, var(--term-purple) 80%, #000);
+  --tint-soft: color-mix(in srgb, var(--term-purple) 12%, transparent);
+  --on-tint: #ffffff;
+  --focus: color-mix(in srgb, var(--term-purple) 55%, transparent);
+
+  // Magnets, one colour per branch.
+  --magnet-executive: #c0492f;
+  --magnet-legislative: #3f6fa8;
+  --magnet-judicial: #d9a93a;
+  --magnet-neutral: #8d6f96;
+
+  --danger: #b3261e;
+  --danger-soft: rgba(179, 38, 30, 0.1);
+  --success: #2e7d4f;
+  --success-soft: rgba(46, 125, 79, 0.12);
+  --warning: #9a5b00;
+  --warning-soft: rgba(217, 169, 58, 0.2);
+
+  // Legacy names still used by component styles, mapped into this world.
+  --fill: rgba(38, 29, 43, 0.06);
+  --fill-strong: rgba(38, 29, 43, 0.12);
+  --pressed: color-mix(in srgb, var(--term-purple) 8%, transparent);
+
+  --radius-card: 6px;
+  --radius-control: 6px;
+  --shadow-paper: 0 1px 1px rgba(38, 29, 43, 0.06), 0 6px 16px rgba(38, 29, 43, 0.1);
+  --shadow-sheet: 0 16px 48px rgba(38, 29, 43, 0.28);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: max(20px, env(safe-area-inset-left));
+  --header-h: 60px;
+
+  @include regular {
+    --gutter: max(40px, env(safe-area-inset-left));
+    --header-h: 68px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2: #3c3242;
+    --ink-3: #5a4e61;
+    --rule: rgba(38, 29, 43, 0.4);
+    --chalk-2: #f4f1ea;
+    --tint: var(--tint-hover);
+  }
+}
+
+// -------------------------------------------------------------------- base
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--board-deep);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--tint);
+  accent-color: var(--tint);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--term-gold) 55%, transparent);
+  color: var(--ink);
+}
+
+a {
+  color: var(--tint);
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1.5px;
+
+  @include hover {
+    text-decoration: underline;
+  }
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+// -------------------------------------------------------------- typography
+// Headings are written in the chalk hand; body stays on the reading face.
+
+.t-title1,
+.t-title2,
+.t-title3 {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  text-wrap: balance;
+  letter-spacing: 0.02em;
+}
+
+.t-title1 {
+  font-size: clamp(28px, 3.6vw, 36px);
+  line-height: 1.2;
+}
+
+.t-title2 {
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.t-title3 {
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.t-subhead {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.t-footnote {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.label-2 {
+  color: var(--ink-2);
+}
+
+.label-3 {
+  color: var(--ink-3);
+}
+
+// ------------------------------------------------------------------ layout
+
+.container {
+  width: 100%;
+  max-width: calc(#{$content-width} + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+// Inner pages open with a board band (PageTitle); the band pulls itself up
+// under the transparent header by --page-top.
+.page {
+  --page-top: calc(var(--header-h) + 28px);
+  padding-top: var(--page-top);
+  padding-bottom: 72px;
+
+  @include regular {
+    --page-top: calc(var(--header-h) + 48px);
+    padding-bottom: 112px;
+  }
+}
+
+.section {
+  margin-top: 48px;
+
+  @include regular {
+    margin-top: 80px;
+  }
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  a {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+// ------------------------------------------------------------- the board
+
+.board {
+  position: relative;
+  color: var(--chalk);
+  @include board-surface;
+
+  a:not(.btn) {
+    color: var(--chalk);
+  }
+
+  :focus-visible {
+    outline-color: var(--term-gold);
+  }
+}
+
+// The logo's 紅樓 line drawing, ghosted on a board like an old lesson
+// not quite erased.
+.board-ghost {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
+
+// Chalk mark for state: a ring for "today".
+.chalk-ring {
+  display: inline-block;
+  padding: 2px 14px;
+  border: 2.5px solid currentColor;
+  border-radius: 50% 46% 52% 48% / 55% 50% 50% 45%;
+  transform: rotate(-2deg);
+}
+
+// Paper notice held by a magnet.
+.magnet {
+  --m: var(--magnet-neutral);
+  flex: none;
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--m);
+  // A flat disc with a hairline edge (so the gold one holds on white paper)
+  // and a soft shadow where it meets the sheet.
+  box-shadow:
+    0 0 0 1px rgba(38, 29, 43, 0.2),
+    0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.magnet--executive {
+  --m: var(--magnet-executive);
+}
+
+.magnet--legislative {
+  --m: var(--magnet-legislative);
+}
+
+.magnet--judicial {
+  --m: var(--magnet-judicial);
+}
+
+// ---------------------------------------------------------- grouped lists
+// A sheet of paper with ruled rows.
+
+.group {
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-paper);
+}
+
+.group-header {
+  padding: 0 2px 10px;
+  font-family: var(--font-chalk);
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.group-footer {
+  padding: 10px 2px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.group + .group-header,
+.group-footer + .group-header,
+.group + .group {
+  margin-top: 32px;
+}
+
+.list-row {
+  --row-inset: 0px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 12px 18px;
+  color: var(--ink);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+
+  & + &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 18px;
+    left: calc(18px + var(--row-inset));
+    height: 1px;
+    background: var(--rule);
+  }
+}
+
+a.list-row,
+button.list-row {
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease-out);
+
+  @include hover {
+    background: var(--pressed);
+    text-decoration: none;
+
+    .row-chevron {
+      color: var(--tint);
+      transform: translateX(2px);
+    }
+  }
+
+  &:active {
+    background: var(--pressed);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+.row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-title {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.row-sub {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.row-value {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.row-chevron {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-3);
+  margin-right: -4px;
+  transition:
+    color 0.2s,
+    transform 0.25s var(--ease-out);
+}
+
+.group-grid {
+  display: grid;
+  align-items: start;
+  gap: 28px;
+
+  > .group + .group {
+    margin-top: 0;
+  }
+
+  @include regular {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+// ----------------------------------------------------------------- buttons
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-control);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    transform 0.2s var(--ease-out);
+
+  @include hover {
+    text-decoration: none;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+}
+
+.btn--filled {
+  background: var(--tint);
+  color: var(--on-tint);
+
+  @include hover {
+    background: var(--tint-hover);
+  }
+}
+
+.btn--tinted {
+  background: var(--tint-soft);
+  color: var(--tint);
+
+  @include hover {
+    background: rgba(119, 92, 127, 0.2);
+  }
+}
+
+.btn--gray {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+
+  @include hover {
+    box-shadow: inset 0 0 0 1px var(--tint);
+    color: var(--tint);
+  }
+}
+
+.btn--plain {
+  background: transparent;
+  color: var(--tint);
+  padding-inline: 10px;
+
+  @include hover {
+    background: var(--tint-soft);
+  }
+}
+
+.btn--destructive {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.btn--small {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tint);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--fill);
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// ------------------------------------------------------ segmented, chips
+
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    flex: 1 0 auto;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--rule-strong);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s,
+      box-shadow 0.2s;
+
+    &[aria-pressed='true'] {
+      background: var(--tint);
+      color: var(--on-tint);
+      box-shadow: none;
+    }
+  }
+}
+
+// On a board band the segmented control is written in chalk.
+.board .segmented button {
+  color: var(--chalk-2);
+  box-shadow: inset 0 0 0 1.5px var(--chalk-3);
+
+  &[aria-pressed='true'] {
+    background: var(--chalk);
+    color: var(--board);
+  }
+}
+
+.chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px var(--gutter) 6px;
+  margin-inline: calc(-1 * var(--gutter));
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+
+  > * {
+    scroll-snap-align: start;
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include regular {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s,
+    box-shadow 0.2s;
+
+  &.chip--text {
+    padding-left: 16px;
+  }
+
+  @include hover {
+    box-shadow: inset 0 0 0 1px var(--tint);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: none;
+  }
+}
+
+.pill-select {
+  appearance: none;
+  min-height: 38px;
+  padding: 0 36px 0 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background-color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 52%,
+    calc(100% - 13px) 52%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+}
+
+.board .pill-select {
+  background-color: transparent;
+  color: var(--chalk);
+  box-shadow: inset 0 0 0 1.5px var(--chalk-3);
+  background-image: linear-gradient(45deg, transparent 50%, var(--chalk-2) 50%),
+    linear-gradient(135deg, var(--chalk-2) 50%, transparent 50%);
+
+  option {
+    color: var(--ink);
+  }
+}
+
+// --------------------------------------------------- capsules and badges
+
+.capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  // Outlined, so a filled gold shape always means a button.
+  box-shadow: inset 0 0 0 1.5px var(--term-gold);
+  color: var(--term-gold);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--fill);
+  color: var(--ink-2);
+
+  &.badge--success {
+    background: var(--success-soft);
+    // Darker than --success so 12px text clears 4.5:1 on its tint (5.4:1).
+    color: #256b42;
+  }
+
+  &.badge--warning {
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  &.badge--danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  &.badge--tint {
+    background: var(--tint-soft);
+    color: var(--tint);
+  }
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+// -------------------------------------------------------------------- forms
+// A paper form: a label column and a ruled field on each row.
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 6px 18px;
+  position: relative;
+
+  & + &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 18px;
+    left: 18px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  > label,
+  > .form-label {
+    flex: none;
+    width: 88px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  &.form-row--stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+
+    > label,
+    > .form-label {
+      width: auto;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  appearance: none;
+
+  &::placeholder {
+    color: var(--ink-2);
+    opacity: 0.85;
+  }
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 160px;
+  line-height: 1.7;
+}
+
+select.input {
+  cursor: pointer;
+  text-align: right;
+  text-align-last: right;
+  color: var(--ink-2);
+  padding-right: 18px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%),
+    linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+  background-position:
+    calc(100% - 7px) 50%,
+    calc(100% - 2px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+
+  option {
+    color: initial;
+  }
+}
+
+input.input[type='date'],
+input.input[type='datetime-local'] {
+  text-align: right;
+  color: var(--ink-2);
+}
+
+// Focus shows on the whole row so the ring is never clipped by the sheet.
+.form-row:focus-within {
+  background: var(--tint-soft);
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  appearance: none;
+  border-radius: 14px;
+  background: var(--fill-strong);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out);
+  margin: 0 0 0 auto;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(38, 29, 43, 0.25);
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  &:checked {
+    background: var(--tint);
+  }
+
+  &:checked::after {
+    transform: translateX(20px);
+  }
+}
+
+.field-error {
+  padding: 8px 2px 0;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+// ----------------------------------------------------------- misc pieces
+
+.card {
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-paper);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 44px 24px;
+  text-align: center;
+  color: var(--ink-2);
+
+  svg {
+    width: 40px;
+    height: 40px;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+
+  .empty-title {
+    font-family: var(--font-chalk);
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--fill-strong);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.notice {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: var(--radius-card);
+  background: var(--paper-sunk);
+  font-size: 15px;
+  color: var(--ink);
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    color: var(--ink-2);
+  }
+}
+
+// ------------------------------------------------------- sheets (QDialog)
+
+.sheet {
+  width: min(560px, 100vw);
+  max-height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+  color: var(--ink);
+  // Quasar re-enables clicks only on `.q-dialog__inner > div`; sheets are
+  // <form>s, so without this every click falls through to the backdrop.
+  pointer-events: all;
+
+  // Matches the dialogs, which dock to the bottom below Quasar's sm (600px).
+  @media (max-width: 599.98px) {
+    border-radius: 10px 10px 0 0;
+    max-height: calc(100vh - 40px);
+  }
+}
+
+.sheet-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 58px;
+  padding: 0 8px;
+  background: var(--board);
+  color: var(--chalk);
+
+  > :first-child {
+    justify-self: start;
+  }
+
+  > :last-child {
+    justify-self: end;
+  }
+
+  .sheet-title {
+    font-family: var(--font-chalk);
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .btn--plain {
+    color: var(--chalk);
+
+    @include hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .btn--plain:last-child {
+    color: var(--term-gold);
+  }
+}
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 18px 30px;
+  overscroll-behavior: contain;
+}
+
+// Notifications: a compact pill of board with chalk text and a gold check;
+// errors switch to the alert red so they never read as a confirmation.
+.q-notification {
+  min-height: 0 !important;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 9px 18px 9px 14px !important;
+  border-radius: 999px !important;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--board-deep) !important;
+  color: var(--chalk) !important;
+  box-shadow: 0 6px 18px rgba(38, 29, 43, 0.22) !important;
+
+  .q-notification__message {
+    padding: 0;
+  }
+
+  .q-notification__icon {
+    margin-right: 10px;
+    font-size: 20px;
+    color: var(--term-gold);
+  }
+}
+
+.q-notification.toast--error {
+  background: var(--danger) !important;
+  color: #fff !important;
+
+  .q-notification__icon {
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Quasar Dialog plugin: a paper slip with a board-coloured action row.
+.alert-dialog.q-dialog-plugin,
+.alert-dialog .q-dialog-plugin {
+  width: min(340px, calc(100vw - 48px));
+  border-radius: 8px !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  text-align: center;
+  font-family: var(--font);
+  box-shadow: var(--shadow-sheet) !important;
+
+  .q-dialog__title {
+    font-family: var(--font-chalk);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .q-dialog__message {
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  .q-card__section {
+    padding: 24px 20px 10px;
+  }
+
+  .q-card__actions {
+    padding: 10px 0 0;
+    border-top: 1px solid var(--rule);
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+
+    .q-btn {
+      margin: 0 !important;
+      min-height: 48px;
+      border-radius: 0;
+      font-size: 16px;
+      color: var(--ink-2);
+    }
+
+    .q-btn:last-child {
+      font-weight: 700;
+      color: var(--tint);
+      border-left: 1px solid var(--rule);
+    }
+  }
+}
+
+// Rows that lead with a magnet or glyph rule their separator from the text.
+.list-row.has-tile {
+  --row-inset: 32px;
+}
+

@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// Uploads from the admin console (src/services/upload.ts): images and PDFs,
+// up to 15 MB, written by staff into their own folder and readable by anyone
+// (they are linked from public announcements and documents).
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isStaff() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role
+             in ['admin', 'super_admin', 'developer'];
+    }
+
+    match /uploads/{uid}/{file} {
+      allow read: if true;
+      allow create: if isStaff()
+        && request.auth.uid == uid
+        && request.resource.size < 15 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*|application/pdf');
+      allow delete: if isStaff();
+    }
+  }
+}

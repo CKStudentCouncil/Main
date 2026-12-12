@@ -1,0 +1,657 @@
+@use '../tokens' as *;
+
+.home {
+  padding-bottom: 88px;
+
+  @include regular {
+    padding-bottom: 120px;
+  }
+}
+
+// ------------------------------------------------------------------- hero
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 440px;
+  height: 58vh;
+  max-height: 620px;
+  overflow: hidden;
+  background: var(--board-deep);
+  color: #fff;
+
+  @include regular {
+    min-height: 480px;
+    height: 62vh;
+  }
+
+  // Shade under the title, fading out toward the building.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(30, 20, 36, 0) 40%, rgba(40, 28, 48, 0.78) 100%),
+      linear-gradient(90deg, rgba(40, 28, 48, 0.55) 0%, rgba(40, 28, 48, 0) 55%);
+  }
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  // Holds the gable with the school badge and 建國中學 in frame.
+  object-position: 50% 30%;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 36px;
+
+  @include regular {
+    padding-bottom: 52px;
+  }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9vw, 96px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hero-lead {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 500;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+
+  @include regular {
+    font-size: 22px;
+  }
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 20px;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+
+  .q-icon {
+    font-size: 18px;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  @include hover {
+    .q-icon {
+      transform: translateX(3px);
+    }
+  }
+}
+
+// --------------------------------------------------------------- notices
+
+// Credit for the hero photograph, set like the one under the /org photo.
+.hero-credit {
+  padding-top: 8px;
+  font-size: 12px;
+  text-align: right;
+  color: var(--ink-2);
+}
+
+.notices,
+.intro {
+  margin-top: 20px;
+
+  @include regular {
+    margin-top: 32px;
+  }
+
+  .section-head a {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+
+    .q-icon {
+      font-size: 17px;
+    }
+  }
+}
+
+.slips {
+  display: grid;
+  gap: 30px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 28px;
+  }
+
+  @include wide {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.slip-skeleton {
+  min-height: 170px;
+  padding: 26px 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+}
+
+// ---------------------------------------------------------------- agenda
+
+.agenda {
+  overflow: hidden;
+  margin-top: 64px;
+  padding: 44px 0 52px;
+
+  @include regular {
+    margin-top: 88px;
+    padding: 64px 0 72px;
+  }
+}
+
+.agenda-ghost {
+  left: -80px;
+  bottom: -120px;
+  width: 520px;
+  opacity: 0.16;
+
+  @include regular {
+    left: auto;
+    right: 180px;
+    top: -60px;
+    bottom: auto;
+    width: 620px;
+  }
+}
+
+// Phone: heading, then the date and countdown strip, then the events.
+// Wider: heading and events on the left, the date column down the right.
+.agenda-inner {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    'head'
+    'today'
+    'list';
+
+  @include regular {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'head today'
+      'list today';
+  }
+}
+
+.agenda-head {
+  grid-area: head;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-family: var(--font-chalk);
+    font-size: 18px;
+
+    .q-icon {
+      font-size: 18px;
+    }
+  }
+}
+
+.agenda-head,
+.agenda-list {
+  @include regular {
+    padding-right: 48px;
+  }
+}
+
+// The date down the right edge of the board, as on every classroom board,
+// with the countdown beside it; on phones both become a strip across the top.
+.today {
+  grid-area: today;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--chalk-line);
+  font-family: var(--font-chalk);
+
+  @include regular {
+    align-self: start;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 4px 0 4px 32px;
+    border-bottom: 0;
+    border-left: 2.5px solid var(--chalk-line);
+  }
+}
+
+.today-date {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+
+  @include regular {
+    writing-mode: vertical-rl;
+    align-items: center;
+    gap: 12px;
+    font-size: 30px;
+    letter-spacing: 0.08em;
+  }
+}
+
+.today-weekday {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--chalk-2);
+
+  @include regular {
+    font-size: 22px;
+  }
+}
+
+// Phone: what is next on the left, 「還有 N 天」 on the right. On the
+// board's side column the two stack and centre.
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  @include regular {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 150px;
+    text-align: center;
+  }
+}
+
+.countdown-what {
+  min-width: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  @include line-clamp(2);
+}
+
+.countdown-n {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--term-gold);
+
+  @include regular {
+    font-size: 96px;
+  }
+}
+
+.countdown-today {
+  font-size: 30px;
+
+  @include regular {
+    font-size: 36px;
+  }
+}
+
+.countdown-unit {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--chalk-2);
+
+  @include regular {
+    font-size: 19px;
+  }
+}
+
+.agenda-list {
+  grid-area: list;
+}
+
+.agenda-title {
+  color: var(--term-gold);
+}
+
+.chalk-events {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    border-top: 1.5px dashed var(--chalk-3);
+  }
+}
+
+.chalk-event {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  text-decoration: none;
+
+  @include hover {
+    text-decoration: none;
+
+    .ce-title {
+      color: var(--term-gold);
+    }
+  }
+}
+
+.ce-date {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  width: 56px;
+  font-family: var(--font-chalk);
+  line-height: 1;
+}
+
+.ce-month {
+  font-size: 15px;
+  color: var(--chalk-2);
+}
+
+.ce-day {
+  margin-top: 4px;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--term-gold);
+}
+
+.ce-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ce-title {
+  font-family: var(--font-chalk);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: color 0.2s;
+
+  @include regular {
+    font-size: 23px;
+  }
+}
+
+.ce-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 14px;
+  color: var(--chalk-2);
+}
+
+.ce-magnet {
+  width: 14px;
+  height: 14px;
+}
+
+.chalk-empty {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 28px 0 12px;
+  font-family: var(--font-chalk);
+
+  p {
+    font-size: clamp(26px, 3.4vw, 34px);
+    font-weight: 700;
+    color: var(--chalk);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 18px;
+    color: var(--term-gold) !important;
+  }
+}
+
+.chalk-loading {
+  height: 180px;
+}
+
+// ----------------------------------------------------------- introduction
+// The year the council began, large in chalk gold, beside one plain
+// paragraph; the jobs below are paper slips like the old notices.
+
+.intro-top {
+  display: grid;
+  gap: 18px;
+  margin-top: 8px;
+
+  @include regular {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+}
+
+.intro-since {
+  display: grid;
+  gap: 2px;
+  font-family: var(--font-chalk);
+}
+
+.intro-year {
+  font-size: clamp(56px, 8vw, 84px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tint);
+}
+
+.intro-since-text {
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.intro-lead {
+  max-width: 34em;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--ink);
+
+  @include regular {
+    font-size: 18px;
+  }
+}
+
+.work {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 170px;
+  padding: 26px 20px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-paper);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+
+  @include hover {
+    text-decoration: none;
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow:
+      0 2px 2px rgba(38, 29, 43, 0.06),
+      0 14px 28px rgba(38, 29, 43, 0.16);
+
+    .work-title {
+      color: var(--tint);
+    }
+  }
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+}
+
+// The magnet holding the slip up, half over its top edge.
+.work-magnet {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  margin-left: -11px;
+}
+
+.work-title {
+  font-family: var(--font-chalk);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: color 0.2s;
+}
+
+.work-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.work-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+// ----------------------------------------------------------------- index
+
+.links-title {
+  margin-bottom: 20px;
+}
+
+.index {
+  display: grid;
+  gap: 0 48px;
+
+  @include regular {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+  }
+}
+
+.index-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+
+  &:not(:first-child) {
+    margin-top: 36px;
+
+    @include regular {
+      margin-top: 0;
+    }
+  }
+}
+
+.index-col {
+  display: grid;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+
+  > *:not(:first-child) {
+    border-top: 1px solid var(--rule);
+  }
+
+}
+
+.index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name arrow'
+    'sub arrow';
+  align-items: center;
+  gap: 2px 16px;
+  padding: 16px 2px;
+  color: var(--ink);
+  text-decoration: none;
+
+  @include hover {
+    text-decoration: none;
+
+    .index-name {
+      color: var(--tint);
+    }
+
+    .index-arrow {
+      color: var(--tint);
+      transform: translateX(3px);
+    }
+  }
+}
+
+.index-name {
+  grid-area: name;
+  font-family: var(--font-chalk);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+
+.index-sub {
+  grid-area: sub;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.index-arrow {
+  grid-area: arrow;
+  font-size: 22px;
+  color: var(--ink-3);
+  transition:
+    color 0.2s,
+    transform 0.25s var(--ease-out);
+}

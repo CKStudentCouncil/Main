@@ -1,0 +1,374 @@
+@use '../tokens' as *;
+
+// The members on top, then the chair who heads the council, then a bracket
+// down to three branches. The executive (nine
+// units) is twice as wide as the other two: size encodes scope.
+.branch-map {
+  --rail: 2px solid var(--ink);
+}
+
+.members {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 12px 28px;
+  border-radius: 6px;
+  background: var(--board);
+  color: var(--chalk);
+  text-align: center;
+  box-shadow: var(--shadow-paper);
+}
+
+.members-name {
+  font-family: var(--font-chalk);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.members-sub {
+  font-size: 13px;
+  color: var(--chalk-2);
+}
+
+// The chair: one card above all three branches. No mark: the executive
+// emblem below already carries the term logo.
+.chair {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 40px auto 0;
+  padding: 16px 18px 16px 22px;
+  border-top: 4px solid var(--magnet-neutral);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-paper);
+
+  @include regular {
+    margin-top: 32px;
+    padding: 18px 22px 18px 28px;
+  }
+
+  // Drop from the members to the chair.
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    height: 40px;
+    border-left: var(--rail);
+    transform-origin: top;
+
+    @include regular {
+      height: 32px;
+    }
+  }
+
+  @include hover {
+    text-decoration: none;
+
+    .chair-name,
+    .unit-arrow {
+      color: var(--tint);
+    }
+
+    .unit-arrow {
+      transform: translateX(2px);
+    }
+  }
+}
+
+.chair-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chair-name {
+  font-family: var(--font-chalk);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: color 0.2s;
+}
+
+.chair-role {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.chair-facts {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.branches {
+  position: relative;
+  display: grid;
+  gap: 36px;
+  margin-top: 40px;
+
+  // Phone: one line down the left joins the stacked branches.
+  &::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    bottom: 40px;
+    left: 50%;
+    border-left: var(--rail);
+    transform-origin: top;
+  }
+
+  @include regular {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 0;
+    padding-top: 64px;
+
+    // The bracket: from the members down to a rail spanning the three
+    // branch centres (25%, 62.5% and 87.5% of a 2:1:1 row less its gaps).
+    &::before {
+      top: 0;
+      bottom: auto;
+      left: 50%;
+      height: 32px;
+      border-left: var(--rail);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: calc((100% - 48px) * 0.25);
+      right: calc((100% - 48px) * 0.125);
+      border-top: var(--rail);
+      transform-origin: 50% 0;
+    }
+  }
+}
+
+.branch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 22px 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+
+  @include regular {
+    padding: 36px 28px 28px;
+
+    // Drop from the rail to the card's coloured top edge.
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -36px;
+      height: 32px;
+      border-left: var(--rail);
+    }
+  }
+}
+
+// Each card's top edge carries its branch colour, the key to the dots used
+// across the site.
+.branch {
+  border-top: 4px solid var(--magnet-neutral);
+}
+
+.branch--executive {
+  border-top-color: var(--magnet-executive);
+}
+
+.branch--legislative {
+  border-top-color: var(--magnet-legislative);
+}
+
+.branch--judicial {
+  border-top-color: var(--magnet-judicial);
+}
+
+.branch-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+// The two narrow columns stack the emblem over the name.
+.branch--legislative .branch-head,
+.branch--judicial .branch-head {
+  @include regular {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+.emblem {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--rule);
+
+  @include regular {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+.branch-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.branch-name {
+  font-family: var(--font-chalk);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.branch-role {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.facts {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--ink);
+
+  li {
+    position: relative;
+    padding: 6px 0 6px 18px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 0.95em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-3);
+    }
+  }
+}
+
+.units {
+  display: grid;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+
+  @media (min-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  li {
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+.unit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 2px;
+  color: var(--ink);
+  text-decoration: none;
+
+  @include hover {
+    text-decoration: none;
+    color: var(--tint);
+
+    .unit-arrow {
+      color: var(--tint);
+      transform: translateX(2px);
+    }
+  }
+}
+
+.unit-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.unit-arrow {
+  flex: none;
+  font-size: 18px;
+  color: var(--ink-3);
+  transition:
+    color 0.2s,
+    transform 0.25s var(--ease-out);
+}
+
+// Sits at the foot of the card, level with its neighbours.
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 22px;
+  font-size: 16px;
+  font-weight: 700;
+
+  .q-icon {
+    font-size: 18px;
+  }
+}
+
+// Entrance (see BranchMap.vue): the lines draw on from the top. Print shows
+// everything.
+.branch-map[data-anim='pending'] .chair::before,
+.branch-map[data-anim='pending'] .branches::before {
+  transform: scaleY(0);
+}
+
+.branch-map[data-anim='pending'] .branches::after {
+  transform: scaleX(0);
+}
+
+.branch-map[data-anim='in'] .chair::before,
+.branch-map[data-anim='in'] .branches::before,
+.branch-map[data-anim='in'] .branches::after {
+  transform: none;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.branch-map[data-anim='in'] .branches::before {
+  transition-delay: 0.2s;
+}
+
+.branch-map[data-anim='in'] .branches::after {
+  transition-delay: 0.45s;
+}
+
+@media print {
+  .branch-map[data-anim='pending'] .chair::before,
+  .branch-map[data-anim='pending'] .branches::before,
+  .branch-map[data-anim='pending'] .branches::after {
+    transform: none;
+  }
+}

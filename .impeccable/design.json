@@ -1,0 +1,983 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T05:35:59.000Z",
+  "title": "Design System: 建中班聯會 cksc.tw",
+  "extensions": {
+    "colorMeta": {
+      "term-purple": {
+        "role": "primary",
+        "displayName": "Logo Purple",
+        "canonical": "#775c7f",
+        "cssVar": "--term-purple (aliased as --tint)",
+        "tonalRamp": [
+          "#100812",
+          "#2e1e33",
+          "#4f3855",
+          "#705678",
+          "#92779b",
+          "#b49abc",
+          "#d6c1dc",
+          "#f6e9fa"
+        ],
+        "oklch": "oklch(51.5% 0.063 318.4)",
+        "note": "Term colour (81st logo). Swap with the next term's logo."
+      },
+      "tint-hover": {
+        "role": "primary",
+        "displayName": "Pressed Plum",
+        "canonical": "#5f4a66",
+        "cssVar": "--tint-hover",
+        "tonalRamp": [
+          "#0f0812",
+          "#2d1f32",
+          "#4e3954",
+          "#6f5777",
+          "#91789a",
+          "#b39bbb",
+          "#d5c1db",
+          "#f5eaf9"
+        ],
+        "oklch": "oklch(43.6% 0.059 317.5)"
+      },
+      "term-gold": {
+        "role": "primary",
+        "displayName": "Logo Gold",
+        "canonical": "#e3cb80",
+        "cssVar": "--term-gold",
+        "tonalRamp": [
+          "#100b00",
+          "#2e2401",
+          "#504004",
+          "#755f0a",
+          "#978036",
+          "#b8a463",
+          "#d9c997",
+          "#f8eed1"
+        ],
+        "oklch": "oklch(84.6% 0.098 92.3)",
+        "note": "Term colour (81st logo). Swap with the next term's logo. A filled gold shape always means a button."
+      },
+      "term-gold-hover": {
+        "role": "primary",
+        "displayName": "Pale Gold",
+        "canonical": "#ecd894",
+        "cssVar": null,
+        "tonalRamp": [
+          "#0f0b00",
+          "#2e2401",
+          "#4f4104",
+          "#72601b",
+          "#948140",
+          "#b6a46a",
+          "#d6c99c",
+          "#f6efd4"
+        ],
+        "oklch": "oklch(88.3% 0.089 93.6)",
+        "note": "The custom property --term-gold-hover; used by .complaint-btn."
+      },
+      "board": {
+        "role": "secondary",
+        "displayName": "Aubergine Board",
+        "canonical": "#4a3852",
+        "cssVar": "--board",
+        "tonalRamp": [
+          "#0e0911",
+          "#2b2031",
+          "#4b3b52",
+          "#6c5974",
+          "#8e7a97",
+          "#b09db8",
+          "#d2c3d9",
+          "#f4ebf8"
+        ],
+        "oklch": "oklch(37.1% 0.049 315.2)"
+      },
+      "board-deep": {
+        "role": "secondary",
+        "displayName": "Night Board",
+        "canonical": "#3b2c42",
+        "cssVar": "--board-deep",
+        "tonalRamp": [
+          "#0e0910",
+          "#2b212f",
+          "#4a3c50",
+          "#6a5a72",
+          "#8c7b94",
+          "#ae9eb6",
+          "#d1c4d7",
+          "#f3ebf7"
+        ],
+        "oklch": "oklch(32.0% 0.043 314.8)"
+      },
+      "chalk": {
+        "role": "secondary",
+        "displayName": "Chalk",
+        "canonical": "#f4f1ea",
+        "cssVar": "--chalk",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#85827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#efeeeb"
+        ],
+        "oklch": "oklch(95.9% 0.010 87.5)"
+      },
+      "chalk-2": {
+        "role": "secondary",
+        "displayName": "Chalk, secondary",
+        "canonical": "rgba(244, 241, 234, 0.8)",
+        "cssVar": "--chalk-2",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#85827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#efeeeb"
+        ]
+      },
+      "chalk-3": {
+        "role": "secondary",
+        "displayName": "Chalk, faint",
+        "canonical": "rgba(244, 241, 234, 0.5)",
+        "cssVar": "--chalk-3",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#85827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#efeeeb"
+        ]
+      },
+      "chalk-line": {
+        "role": "secondary",
+        "displayName": "Chalk Rule",
+        "canonical": "rgba(244, 241, 234, 0.55)",
+        "cssVar": "--chalk-line",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#85827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#efeeeb"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Classroom Wall",
+        "canonical": "#f4f1ea",
+        "cssVar": "--ground",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#85827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#efeeeb"
+        ],
+        "oklch": "oklch(95.9% 0.010 87.5)",
+        "note": "Same value as chalk: the wall and the chalk are one warm white."
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Notice Paper",
+        "canonical": "#fdfcf9",
+        "cssVar": "--paper",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#434240",
+          "#62615f",
+          "#838280",
+          "#a6a5a2",
+          "#cac9c7",
+          "#efeeed"
+        ],
+        "oklch": "oklch(99.1% 0.004 91.4)"
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Paper",
+        "canonical": "#ece7df",
+        "cssVar": "--paper-sunk",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45413c",
+          "#65615a",
+          "#86827b",
+          "#a9a49e",
+          "#ccc9c3",
+          "#f0eeeb"
+        ],
+        "oklch": "oklch(93.0% 0.012 79.8)"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#261d2b",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#0d0a0f",
+          "#29222c",
+          "#473e4c",
+          "#675d6d",
+          "#887e8f",
+          "#aba1b1",
+          "#cec6d3",
+          "#f1ecf4"
+        ],
+        "oklch": "oklch(24.8% 0.029 313.3)"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#5a4e61",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#0d090f",
+          "#29222d",
+          "#483d4e",
+          "#685c6f",
+          "#897d91",
+          "#aca0b3",
+          "#cfc5d4",
+          "#f2ecf5"
+        ],
+        "oklch": "oklch(44.3% 0.034 313.1)"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#8a7f90",
+        "cssVar": "--ink-3",
+        "tonalRamp": [
+          "#0d0a0f",
+          "#29222c",
+          "#473e4c",
+          "#675d6d",
+          "#887e8e",
+          "#aba1b0",
+          "#cec6d2",
+          "#f1ecf4"
+        ],
+        "oklch": "oklch(61.2% 0.028 313.9)"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "rgba(38, 29, 43, 0.12)",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "#0d0a0f",
+          "#29222c",
+          "#473e4c",
+          "#675d6d",
+          "#887e8f",
+          "#aba1b1",
+          "#cec6d3",
+          "#f1ecf4"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "rgba(38, 29, 43, 0.24)",
+        "cssVar": "--rule-strong",
+        "tonalRamp": [
+          "#0d0a0f",
+          "#29222c",
+          "#473e4c",
+          "#675d6d",
+          "#887e8f",
+          "#aba1b1",
+          "#cec6d3",
+          "#f1ecf4"
+        ]
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Fill",
+        "canonical": "rgba(38, 29, 43, 0.06)",
+        "cssVar": "--fill",
+        "tonalRamp": [
+          "#0d0a0f",
+          "#29222c",
+          "#473e4c",
+          "#675d6d",
+          "#887e8f",
+          "#aba1b1",
+          "#cec6d3",
+          "#f1ecf4"
+        ]
+      },
+      "fill-strong": {
+        "role": "neutral",
+        "displayName": "Fill Strong",
+        "canonical": "rgba(38, 29, 43, 0.12)",
+        "cssVar": "--fill-strong",
+        "tonalRamp": [
+          "#0d0a0f",
+          "#29222c",
+          "#473e4c",
+          "#675d6d",
+          "#887e8f",
+          "#aba1b1",
+          "#cec6d3",
+          "#f1ecf4"
+        ]
+      },
+      "tint-soft": {
+        "role": "primary",
+        "displayName": "Purple Wash",
+        "canonical": "rgba(119, 92, 127, 0.12)",
+        "cssVar": "--tint-soft",
+        "tonalRamp": [
+          "#100812",
+          "#2e1e33",
+          "#4f3855",
+          "#705678",
+          "#92779b",
+          "#b49abc",
+          "#d6c1dc",
+          "#f6e9fa"
+        ]
+      },
+      "pressed": {
+        "role": "primary",
+        "displayName": "Pressed Wash",
+        "canonical": "rgba(119, 92, 127, 0.08)",
+        "cssVar": "--pressed",
+        "tonalRamp": [
+          "#100812",
+          "#2e1e33",
+          "#4f3855",
+          "#705678",
+          "#92779b",
+          "#b49abc",
+          "#d6c1dc",
+          "#f6e9fa"
+        ]
+      },
+      "on-tint": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "cssVar": "--on-tint",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "oklch": "oklch(100.0% 0.000 89.9)"
+      },
+      "magnet-executive": {
+        "role": "tertiary",
+        "displayName": "Executive Brick",
+        "canonical": "#c0492f",
+        "cssVar": "--magnet-executive",
+        "tonalRamp": [
+          "#1d0200",
+          "#490b00",
+          "#791902",
+          "#a73319",
+          "#cf583e",
+          "#f08168",
+          "#feb4a3",
+          "#ffe9e4"
+        ],
+        "oklch": "oklch(56.3% 0.158 33.9)"
+      },
+      "magnet-legislative": {
+        "role": "tertiary",
+        "displayName": "Legislative Blue",
+        "canonical": "#3f6fa8",
+        "cssVar": "--magnet-legislative",
+        "tonalRamp": [
+          "#010b1c",
+          "#062547",
+          "#194372",
+          "#34639a",
+          "#5585bf",
+          "#7ca8de",
+          "#a9ccf8",
+          "#e4f0ff"
+        ],
+        "oklch": "oklch(53.4% 0.104 253.8)"
+      },
+      "magnet-judicial": {
+        "role": "tertiary",
+        "displayName": "Judicial Gold",
+        "canonical": "#d9a93a",
+        "cssVar": "--magnet-judicial",
+        "tonalRamp": [
+          "#110a00",
+          "#312201",
+          "#553e03",
+          "#7b5c07",
+          "#a47b0f",
+          "#c89e41",
+          "#e6c581",
+          "#ffecc8"
+        ],
+        "oklch": "oklch(76.0% 0.136 84.4)"
+      },
+      "magnet-neutral": {
+        "role": "tertiary",
+        "displayName": "Neutral Mauve",
+        "canonical": "#8d6f96",
+        "cssVar": "--magnet-neutral",
+        "tonalRamp": [
+          "#100713",
+          "#2f1d34",
+          "#503757",
+          "#71557a",
+          "#94769d",
+          "#b599be",
+          "#d7c0dd",
+          "#f7e9fb"
+        ],
+        "oklch": "oklch(58.5% 0.068 318.3)"
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "#b3261e",
+        "cssVar": "--danger",
+        "tonalRamp": [
+          "#1f0000",
+          "#4c0102",
+          "#7f0605",
+          "#af241d",
+          "#d74d40",
+          "#f8796a",
+          "#ffb3a8",
+          "#ffe9e5"
+        ],
+        "oklch": "oklch(50.1% 0.178 28.7)"
+      },
+      "danger-soft": {
+        "role": "status",
+        "displayName": "Danger Wash",
+        "canonical": "rgba(179, 38, 30, 0.1)",
+        "cssVar": "--danger-soft",
+        "tonalRamp": [
+          "#1f0000",
+          "#4c0102",
+          "#7f0605",
+          "#af241d",
+          "#d74d40",
+          "#f8796a",
+          "#ffb3a8",
+          "#ffe9e5"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "#2e7d4f",
+        "cssVar": "--success",
+        "tonalRamp": [
+          "#000f05",
+          "#022e17",
+          "#084f2b",
+          "#237246",
+          "#499566",
+          "#73b78b",
+          "#a4d8b4",
+          "#d9f7e2"
+        ],
+        "oklch": "oklch(52.9% 0.106 154.6)"
+      },
+      "success-soft": {
+        "role": "status",
+        "displayName": "Success Wash",
+        "canonical": "rgba(46, 125, 79, 0.12)",
+        "cssVar": "--success-soft",
+        "tonalRamp": [
+          "#000f05",
+          "#022e17",
+          "#084f2b",
+          "#237246",
+          "#499566",
+          "#73b78b",
+          "#a4d8b4",
+          "#d9f7e2"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "#9a5b00",
+        "cssVar": "--warning",
+        "tonalRamp": [
+          "#140800",
+          "#381e01",
+          "#5f3704",
+          "#8a530b",
+          "#b27229",
+          "#d3975a",
+          "#efbf90",
+          "#ffebd8"
+        ],
+        "oklch": "oklch(53.1% 0.119 65.1)"
+      },
+      "warning-soft": {
+        "role": "status",
+        "displayName": "Warning Wash",
+        "canonical": "rgba(217, 169, 58, 0.2)",
+        "cssVar": "--warning-soft",
+        "tonalRamp": [
+          "#110a00",
+          "#312201",
+          "#553e03",
+          "#7b5c07",
+          "#a47b0f",
+          "#c89e41",
+          "#e6c581",
+          "#ffecc8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The 建中班聯會 title on the home photograph only.",
+        "responsive": "clamp(48px, 9vw, 96px)"
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Chalk title on every inner page's board band.",
+        "responsive": "clamp(36px, 6vw, 60px); clamp(30px, 4vw, 40px) in the admin console"
+      },
+      "countdown": {
+        "displayName": "Countdown",
+        "purpose": "The N in 「還有 N 天」 on the home agenda board, in logo gold.",
+        "responsive": "60px compact, 96px from 768px; 還有 and 天 at 17px (19px regular) chalk-2"
+      },
+      "title1": {
+        "displayName": "Title 1",
+        "purpose": "Home section heads on the wall (三權分立, 常用).",
+        "responsive": "clamp(28px, 3.6vw, 36px)"
+      },
+      "title2": {
+        "displayName": "Title 2",
+        "purpose": "Section heads right over content (最新公告, 近期活動) and branch names."
+      },
+      "title3": {
+        "displayName": "Title 3",
+        "purpose": "Chalk event titles (23px regular), ruled index names, footer name, empty-state titles."
+      },
+      "group-header": {
+        "displayName": "Group Header",
+        "purpose": "Heading over a ruled paper group; sheet titles; phone admin bar."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "The crooked 置頂 rubber stamp on pinned notices."
+      },
+      "notice-title": {
+        "displayName": "Notice Title",
+        "purpose": "Headline on a paper notice, clamped to three lines."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text, row titles, inputs."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Announcement bodies in the 680px reading column."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Meta lines, admin sub text, links in section heads."
+      },
+      "footnote": {
+        "displayName": "Footnote",
+        "purpose": "Unit names on slips, group footers, hints."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper",
+        "value": "0 1px 1px rgba(38, 29, 43, 0.06), 0 6px 16px rgba(38, 29, 43, 0.1)",
+        "purpose": "Paper on the wall: notices, ruled groups, branch cards, article column, members plate (--shadow-paper)."
+      },
+      {
+        "name": "paper-lifted",
+        "value": "0 2px 2px rgba(38, 29, 43, 0.06), 0 14px 28px rgba(38, 29, 43, 0.16)",
+        "purpose": "A notice on hover, straightened and raised 3px."
+      },
+      {
+        "name": "sheet",
+        "value": "0 16px 48px rgba(38, 29, 43, 0.28)",
+        "purpose": "Dialogs, sheets, notifications, skip link, the open phone admin sidebar (--shadow-sheet)."
+      },
+      {
+        "name": "magnet",
+        "value": "0 0 0 1px rgba(38, 29, 43, 0.2), 0 2px 3px rgba(0, 0, 0, 0.3)",
+        "purpose": "A flat magnet disc: hairline edge plus a soft drop where it meets the sheet. No gloss highlight, no inset shadow."
+      },
+      {
+        "name": "header-solid",
+        "value": "0 4px 18px rgba(30, 20, 36, 0.28)",
+        "purpose": "Header once the page scrolls 24px under it."
+      },
+      {
+        "name": "photo-text",
+        "value": "0 1px 6px rgba(0, 0, 0, 0.35) to 0 2px 18px rgba(0, 0, 0, 0.35); 0 1px 8px rgba(0, 0, 0, 0.45)",
+        "purpose": "text-shadow on white type over the hero photo and the transparent header."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The one easing curve (--ease-out)."
+      },
+      {
+        "name": "duration-colour",
+        "value": "0.2s",
+        "purpose": "Colour, background and outline changes on links, buttons, rows, chips."
+      },
+      {
+        "name": "duration-nudge",
+        "value": "0.25s",
+        "purpose": "Arrows and chevrons sliding 2-3px on hover; switch knob."
+      },
+      {
+        "name": "duration-surface",
+        "value": "0.35s",
+        "purpose": "Notice straighten-and-lift, header turning solid, phone menu wipe (clip-path inset from the top), admin sidebar slide."
+      },
+      {
+        "name": "underline-draw",
+        "value": "0.3s",
+        "purpose": "Gold chalk underline in the header: scaleX 0 to 0.5 on hover, 1 on the current page, always rotated -1.5deg."
+      },
+      {
+        "name": "bracket-draw",
+        "value": "0.9s, rail delayed 0.25s",
+        "purpose": "Branch map bracket drawing on at first view (IntersectionObserver, rootMargin -8%)."
+      },
+      {
+        "name": "shimmer",
+        "value": "1.4s infinite",
+        "purpose": "Skeleton placeholders."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce collapses all motion; the branch map stays static."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "max-width: 767.98px",
+        "purpose": "Phone: menu button and board menu, stacked agenda, sheet radius top-only."
+      },
+      {
+        "name": "regular",
+        "value": "768px",
+        "purpose": "Top navigation, 40px gutters, 68px header, 80px sections."
+      },
+      {
+        "name": "wide",
+        "value": "1068px",
+        "purpose": "Four notices in a row; two-column complaint page."
+      },
+      {
+        "name": "slips-2col",
+        "value": "600px",
+        "purpose": "Home notices go to two columns."
+      },
+      {
+        "name": "units-2col",
+        "value": "560px",
+        "purpose": "Executive unit list in the branch map goes to two columns."
+      },
+      {
+        "name": "admin-sidebar",
+        "value": "1000px",
+        "purpose": "Admin sidebar docks; phone board bar hides."
+      },
+      {
+        "name": "dialog-bottom",
+        "value": "600px (Quasar sm)",
+        "purpose": "Sheets dock to the bottom below this width."
+      }
+    ],
+    "layout": {
+      "contentWidth": "980px (+ 2 x gutter)",
+      "readingWidth": "680px",
+      "adminColumn": "920px",
+      "adminSidebar": "264px",
+      "fullBleed": "margin-inline: calc(50% - 50vw); site wrapper overflow-x: clip",
+      "pageTop": "header + 28px (compact), header + 48px (regular)",
+      "hero": "height 58vh, min 440px, max 620px; regular 62vh, min 480px; photo object-position 50% 30%"
+    },
+    "surfaces": {
+      "board": "radial-gradient(ellipse 60% 55% at 28% 35%, rgba(255,255,255,0.06), transparent 70%), radial-gradient(ellipse 50% 45% at 80% 75%, rgba(255,255,255,0.04), transparent 70%), 60px grid of 1px rgba(255,255,255,0.035) lines, var(--board)",
+      "boardEdge": "Boards are bare: no trim, no tray, no frame, no imitation material; each ends on its own edge.",
+      "boardGhost": "src/assets/brand/redhouse-lines.webp; radial mask closest-side #000 55% to transparent; opacity 0.18 title band, 0.16 agenda board, 0.22 phone menu; off to one edge; not on the footer (its logo already shows the drawing)",
+      "magnet": "22px flat disc in var(--m); box-shadow 0 0 0 1px rgba(38,29,43,0.2), 0 2px 3px rgba(0,0,0,0.3); 14px in the agenda list, 12px in chips",
+      "heroShade": "linear-gradient(180deg, rgba(30,20,36,0) 40%, rgba(40,28,48,0.78) 100%), linear-gradient(90deg, rgba(40,28,48,0.55) 0%, rgba(40,28,48,0) 55%)",
+      "headerTransparent": "linear-gradient(rgba(30,20,36,0.5), rgba(30,20,36,0)); solid board-deep after 24px scroll",
+      "chalkRing": "padding 2px 14px; 2.5px solid currentColor; border-radius 50% 46% 52% 48% / 55% 50% 50% 45%; rotate(-2deg)",
+      "slipTilts": [
+        "-0.7deg",
+        "0.6deg",
+        "-0.3deg",
+        "0.8deg"
+      ],
+      "selection": "rgba(227, 203, 128, 0.55) under ink",
+      "focus": "3px solid var(--focus) offset 2px on paper; outline-color term gold on boards",
+      "highContrast": "prefers-contrast: more -> ink-2 #3c3242, ink-3 #5a4e61, rule rgba(38,29,43,0.4), chalk-2 #f4f1ea, tint var(--tint-hover) #5f4a66"
+    },
+    "termSwap": {
+      "tokens": [
+        "--term-purple",
+        "--term-gold"
+      ],
+      "files": [
+        "src/assets/brand/logo-81.webp",
+        "src/assets/brand/redhouse-lines.webp",
+        "src/assets/emblems/executive.webp"
+      ],
+      "derivedValuesToReDerive": [
+        "--tint-hover (color-mix from --term-purple, #5f4a66)",
+        "--tint-soft",
+        "--pressed",
+        "--focus",
+        "--board #4a3852",
+        "--board-deep #3b2c42",
+        "--term-gold-hover #ecd894 (.complaint-btn)",
+        "::selection rgba(227,203,128,0.55)",
+        "quasar.variables.scss $primary $info $accent $dark $dark-page"
+      ]
+    },
+    "typeUnits": "font and font-size are authored in px and shipped as rem by postcss-pxtorem (rootValue 16, mediaQuery false), so text follows the browser text-size setting; layout stays in px.",
+    "imagery": [
+      {
+        "file": "src/assets/photos/redhouse-rain.webp (+ -860)",
+        "use": "Home hero",
+        "source": "Owner's own file (80-2 Speaker/449024.jpg), cropped to the left 73% (1226x2508) to remove a traffic cone; photo by 謝元睿 (80-2 deputy speaker), credited under the hero",
+        "credit": "none shown (credit unknown)"
+      },
+      {
+        "file": "src/assets/photos/redhouse-arcade.webp (+ -860)",
+        "use": "組織 closing photograph",
+        "source": "Yu tptw, Wikimedia Commons, CC BY-SA 4.0",
+        "credit": "Required; shown in the figcaption under the photo"
+      },
+      {
+        "file": "src/assets/brand/logo-81.webp",
+        "use": "Header, footer, admin brand mark",
+        "source": "Official 81st-term logo; replace each term"
+      },
+      {
+        "file": "src/assets/brand/redhouse-lines.webp",
+        "use": "Board ghost",
+        "source": "Line drawing keyed out of the 81st logo, recoloured to logo gold"
+      },
+      {
+        "file": "src/assets/emblems/{executive,legislative,judicial}.webp",
+        "use": "Branch map",
+        "source": "Official emblems supplied by the council; executive carries the term number"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filled Button",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "The one primary act in a view: logo purple, white label.",
+      "html": "<button class=\"ds-btn ds-btn-filled\" type=\"button\">發布公告<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M16.01 11H4v2h12.01v3L20 12l-3.99-4z\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--radius-control, 6px); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); font-size: 16px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s, box-shadow 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--focus, rgba(119, 92, 127, 0.55)); outline-offset: 2px; } .ds-btn svg { width: 20px; height: 20px; flex: none; } .ds-btn-filled { background: var(--tint, #775c7f); color: var(--on-tint, #ffffff); } .ds-btn-filled:hover { background: var(--tint-hover, #5f4a66); }"
+    },
+    {
+      "name": "Gray Button",
+      "kind": "button",
+      "refersTo": "button-gray",
+      "description": "Secondary act on paper: outlined in rule-strong, turns purple on hover.",
+      "html": "<button class=\"ds-btn ds-btn-gray\" type=\"button\">分享</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--radius-control, 6px); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); font-size: 16px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s, box-shadow 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--focus, rgba(119, 92, 127, 0.55)); outline-offset: 2px; } .ds-btn svg { width: 20px; height: 20px; flex: none; } .ds-btn-gray { background: var(--paper, #fdfcf9); color: var(--ink, #261d2b); box-shadow: inset 0 0 0 1px var(--rule-strong, rgba(38, 29, 43, 0.24)); } .ds-btn-gray:hover { color: var(--tint, #775c7f); box-shadow: inset 0 0 0 1px var(--tint, #775c7f); }"
+    },
+    {
+      "name": "申訴 Button",
+      "kind": "button",
+      "refersTo": "button-complaint",
+      "description": "The only gold button: the complaint channel in the header of every public page.",
+      "html": "<div class=\"ds-bar\"><a class=\"ds-btn-complaint\" href=\"#\">申訴</a></div>",
+      "css": ".ds-bar { display: flex; justify-content: flex-end; padding: 14px 20px; background: var(--board-deep, #3b2c42); } .ds-btn-complaint { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius-control, 6px); background: var(--term-gold, #e3cb80); color: var(--ink, #261d2b); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); font-size: 16px; font-weight: 700; text-decoration: none; transition: background-color 0.2s; } .ds-btn-complaint:hover { background: #ecd894; } .ds-btn-complaint:active { transform: translateY(1px); } @media (min-width: 768px) { .ds-btn-complaint { min-height: 40px; padding: 0 20px; } } .ds-btn-complaint:focus-visible { outline: 3px solid var(--term-gold, #e3cb80); outline-offset: 2px; }"
+    },
+    {
+      "name": "Unit Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filter by issuing unit: paper pills with the branch magnet; the pressed one is ink.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip--text\" type=\"button\" aria-pressed=\"false\">全部</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-dot\" style=\"--m:#c0492f\"></span>活動股</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-dot\" style=\"--m:#3f6fa8\"></span>班代大會</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-dot\" style=\"--m:#d9a93a\"></span>評議委員會</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; background: var(--ground, #f4f1ea); } .ds-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 16px 0 10px; border: 0; border-radius: 999px; background: var(--paper, #fdfcf9); box-shadow: inset 0 0 0 1px var(--rule-strong, rgba(38, 29, 43, 0.24)); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); font-size: 15px; color: var(--ink, #261d2b); cursor: pointer; transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s, box-shadow 0.2s; } .ds-chip--text { padding-left: 16px; } .ds-chip:hover { box-shadow: inset 0 0 0 1px var(--tint, #775c7f); } .ds-chip:active { transform: translateY(1px); } .ds-chip:focus-visible { outline: 3px solid var(--focus, rgba(119, 92, 127, 0.55)); outline-offset: 2px; } .ds-chip[aria-pressed='true'] { background: var(--ink, #261d2b); color: var(--paper, #fdfcf9); box-shadow: none; } .ds-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--m); box-shadow: 0 0 0 1px rgba(38, 29, 43, 0.2), 0 2px 3px rgba(0, 0, 0, 0.3); }"
+    },
+    {
+      "name": "Paper Form",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A ruled paper group of label + bare field rows; the focused row washes purple.",
+      "html": "<div class=\"ds-group\"><label class=\"ds-form-row\"><span class=\"ds-label\">標題</span><input class=\"ds-input\" placeholder=\"公告標題\" /></label><label class=\"ds-form-row\"><span class=\"ds-label\">發布單位</span><input class=\"ds-input\" value=\"活動股\" /></label></div>",
+      "css": ".ds-group { max-width: 420px; background: var(--paper, #fdfcf9); border-radius: var(--radius-card, 6px); overflow: hidden; box-shadow: 0 1px 1px rgba(38, 29, 43, 0.06), 0 6px 16px rgba(38, 29, 43, 0.1); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); } .ds-form-row { position: relative; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 18px; } .ds-form-row + .ds-form-row::before { content: ''; position: absolute; top: 0; left: 18px; right: 18px; height: 1px; background: var(--rule, rgba(38, 29, 43, 0.12)); } .ds-form-row:focus-within { background: var(--tint-soft, rgba(119, 92, 127, 0.12)); } .ds-label { flex: none; width: 88px; font-size: 16px; font-weight: 600; color: var(--ink, #261d2b); } .ds-input { flex: 1; min-width: 0; min-height: 38px; padding: 6px 0; border: 0; background: transparent; color: var(--ink, #261d2b); font: inherit; font-size: 17px; caret-color: var(--tint, #775c7f); } .ds-input::placeholder { color: var(--ink-2, #5a4e61); opacity: 0.85; } .ds-input:focus, .ds-input:focus-visible { outline: none; } .ds-input:hover { color: var(--ink, #261d2b); }"
+    },
+    {
+      "name": "Notice Slip (pinned)",
+      "kind": "card",
+      "refersTo": "notice-slip",
+      "description": "An announcement as square-cut paper held by a flat magnet in its branch colour; title first, 「unit · date」 in the foot; pinned adds a purple top edge and a crooked outlined 置頂 stamp.",
+      "html": "<div class=\"ds-wall\"><a class=\"ds-slip ds-slip--pinned\" href=\"#\" style=\"--tilt:-0.7deg\"><span class=\"ds-magnet\" style=\"--m:#c0492f\"></span><span class=\"ds-slip-title\">校慶園遊會攤位登記開始</span><span class=\"ds-slip-foot\"><span>活動股 · <time>2026/12/10</time></span><span class=\"ds-stamp\">置頂</span></span></a></div>",
+      "css": ".ds-wall { padding: 32px 24px; background: var(--ground, #f4f1ea); } .ds-slip { position: relative; display: flex; flex-direction: column; max-width: 260px; min-height: 190px; padding: 28px 20px 18px; background: var(--paper, #fdfcf9); color: var(--ink, #261d2b); text-decoration: none; font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); box-shadow: 0 1px 1px rgba(38, 29, 43, 0.06), 0 6px 16px rgba(38, 29, 43, 0.1); transform: rotate(var(--tilt, 0deg)); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1); } .ds-slip:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 2px 2px rgba(38, 29, 43, 0.06), 0 14px 28px rgba(38, 29, 43, 0.16); } .ds-slip:hover .ds-slip-title { color: var(--tint, #775c7f); } .ds-slip:active { transform: rotate(0deg) translateY(-1px); } .ds-slip:focus-visible { outline: 3px solid var(--focus, rgba(119, 92, 127, 0.55)); outline-offset: 4px; } .ds-slip--pinned { border-top: 5px solid var(--tint, #775c7f); padding-top: 23px; } .ds-magnet { position: absolute; top: -10px; left: 50%; margin-left: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--m, #8d6f96); box-shadow: 0 0 0 1px rgba(38, 29, 43, 0.2), 0 2px 3px rgba(0, 0, 0, 0.3); } .ds-slip-title { font-size: 18px; font-weight: 700; line-height: 1.45; transition: color 0.2s; } .ds-slip-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; font-size: 13px; color: var(--ink-2, #5a4e61); font-variant-numeric: tabular-nums; } .ds-stamp { padding: 1px 7px; border: 1.5px solid var(--tint, #775c7f); border-radius: 3px; font-family: var(--font-chalk, 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'DFKai-SB', serif); font-size: 15px; font-weight: 700; letter-spacing: 0.08em; color: var(--tint, #775c7f); transform: rotate(-4deg); }"
+    },
+    {
+      "name": "Board Band",
+      "kind": "custom",
+      "refersTo": "page-title-band",
+      "description": "The inner-page title: a bare gridded aubergine board with the title in chalk and a gold lead line, ending on its own edge. The chalk ring marks today only.",
+      "html": "<header class=\"ds-board\"><a class=\"ds-back\" href=\"#\">← 公告</a><h1 class=\"ds-board-title\">活動</h1><p class=\"ds-board-lead\">班聯會舉辦與協辦的活動。 <span class=\"ds-ring\">今天</span></p></header>",
+      "css": ".ds-board { position: relative; overflow: hidden; padding: 48px 40px 60px; color: var(--chalk, #f4f1ea); background: radial-gradient(ellipse 60% 55% at 28% 35%, rgba(255, 255, 255, 0.06), transparent 70%), radial-gradient(ellipse 50% 45% at 80% 75%, rgba(255, 255, 255, 0.04), transparent 70%), linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px, linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px, var(--board, #4a3852); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); } .ds-back { display: inline-block; margin-bottom: 14px; font-size: 15px; font-weight: 600; color: var(--chalk-2, rgba(244, 241, 234, 0.8)); text-decoration: none; } .ds-back:hover { color: var(--chalk, #f4f1ea); } .ds-back:active { opacity: 0.8; } .ds-back:focus-visible { outline: 3px solid var(--term-gold, #e3cb80); outline-offset: 2px; } .ds-board-title { margin: 0; font-family: var(--font-chalk, 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'DFKai-SB', serif); font-size: clamp(36px, 6vw, 60px); font-weight: 700; line-height: 1.12; letter-spacing: 0.04em; text-shadow: 0 0 1px rgba(255, 255, 255, 0.4); } .ds-board-lead { margin: 12px 0 0; max-width: 36em; font-size: 17px; color: var(--term-gold, #e3cb80); } .ds-ring { display: inline-block; margin-left: 8px; padding: 2px 14px; border: 2.5px solid currentColor; border-radius: 50% 46% 52% 48% / 55% 50% 50% 45%; transform: rotate(-2deg); font-family: var(--font-chalk, 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'DFKai-SB', serif); font-weight: 700; }"
+    },
+    {
+      "name": "Ruled Index Column",
+      "kind": "nav",
+      "refersTo": "index-row",
+      "description": "Home 常用: a 2px ink rule over ruled rows with a chalk name, a sub line and an arrow that nudges on hover.",
+      "html": "<nav class=\"ds-index\"><p class=\"ds-index-label\">本站</p><div class=\"ds-index-col\"><a class=\"ds-index-row\" href=\"#\"><span class=\"ds-index-name\">申訴窗口</span><span class=\"ds-index-sub\">可以匿名，只有幹部看得到</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M16.01 11H4v2h12.01v3L20 12l-3.99-4z\"/></svg></a><a class=\"ds-index-row\" href=\"#\"><span class=\"ds-index-name\">預算、決算與會議紀錄</span><span class=\"ds-index-sub\">依法公開的文件</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M16.01 11H4v2h12.01v3L20 12l-3.99-4z\"/></svg></a></div></nav>",
+      "css": ".ds-index { max-width: 460px; padding: 20px; background: var(--ground, #f4f1ea); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); } .ds-index-label { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-2, #5a4e61); } .ds-index-col { display: grid; border-top: 2px solid var(--ink, #261d2b); } .ds-index-col > * + * { border-top: 1px solid var(--rule, rgba(38, 29, 43, 0.12)); } .ds-index-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name arrow' 'sub arrow'; align-items: center; gap: 2px 16px; padding: 16px 2px; color: var(--ink, #261d2b); text-decoration: none; } .ds-index-name { grid-area: name; font-family: var(--font-chalk, 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'DFKai-SB', serif); font-size: 21px; font-weight: 700; line-height: 1.3; transition: color 0.2s; } .ds-index-sub { grid-area: sub; font-size: 14px; color: var(--ink-2, #5a4e61); } .ds-index-row svg { grid-area: arrow; width: 22px; height: 22px; color: var(--ink-3, #8a7f90); transition: color 0.2s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-index-row:hover .ds-index-name, .ds-index-row:hover svg { color: var(--tint, #775c7f); } .ds-index-row:hover svg { transform: translateX(3px); } .ds-index-row:active { background: var(--pressed, rgba(119, 92, 127, 0.08)); } .ds-index-row:focus-visible { outline: 3px solid var(--focus, rgba(119, 92, 127, 0.55)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Admin Sidebar",
+      "kind": "nav",
+      "refersTo": "admin-side-link",
+      "description": "The console sidebar is a board: chalk links, gold section heads, the current page wiped to a chalk slab.",
+      "html": "<nav class=\"ds-side\"><p class=\"ds-side-head\">內容</p><a class=\"ds-side-link is-active\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z\"/></svg><span>公告</span></a><a class=\"ds-side-link\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z\"/></svg><span>活動</span></a><a class=\"ds-side-link\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z\"/></svg><span>文件</span></a></nav>",
+      "css": ".ds-side { width: 264px; padding: 18px 14px; color: var(--chalk, #f4f1ea); background: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px, linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 60px 60px, var(--board, #4a3852); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); } .ds-side-head { margin: 0; padding: 6px 10px; font-size: 13px; font-weight: 600; color: var(--term-gold, #e3cb80); } .ds-side-link { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 6px; color: var(--chalk, #f4f1ea); font-family: var(--font-chalk, 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'DFKai-SB', serif); font-size: 18px; text-decoration: none; } .ds-side-link svg { width: 21px; height: 21px; color: var(--chalk-2, rgba(244, 241, 234, 0.8)); } .ds-side-link:hover { background: rgba(255, 255, 255, 0.07); } .ds-side-link:active { background: rgba(255, 255, 255, 0.12); } .ds-side-link:focus-visible { outline: 3px solid var(--term-gold, #e3cb80); outline-offset: 2px; } .ds-side-link.is-active { background: var(--chalk, #f4f1ea); color: var(--board, #4a3852); font-weight: 700; } .ds-side-link.is-active svg { color: var(--board, #4a3852); }"
+    },
+    {
+      "name": "Term Capsule",
+      "kind": "chip",
+      "refersTo": "term-capsule",
+      "description": "The current term at the foot of the hero: outlined in gold with a gold label, never filled (filled gold means a button).",
+      "html": "<div class=\"ds-hero-foot\"><span class=\"ds-capsule\">第 81 屆</span><a class=\"ds-hero-link\" href=\"#\">認識班聯會<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M16.01 11H4v2h12.01v3L20 12l-3.99-4z\"/></svg></a></div>",
+      "css": ".ds-hero-foot { display: flex; align-items: center; gap: 12px 22px; padding: 24px; background: linear-gradient(180deg, rgba(30, 20, 36, 0.2), rgba(40, 28, 48, 0.78)), var(--board-deep, #3b2c42); font-family: var(--font, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif); } .ds-capsule { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--term-gold, #e3cb80); color: var(--term-gold, #e3cb80); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-hero-link { display: inline-flex; align-items: center; gap: 4px; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); } .ds-hero-link svg { width: 18px; height: 18px; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-hero-link:hover svg { transform: translateX(3px); } .ds-hero-link:active { opacity: 0.85; } .ds-hero-link:focus-visible { outline: 3px solid var(--term-gold, #e3cb80); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Classroom Front Board",
+    "overview": "The site reads like the front of a 建中 classroom. You come in under 紅樓: a full-bleed photograph of the red building with a transparent bar over it. Below it is the warm wall, where paper notices are posted, each marked with a small dot in its branch's colour. Then comes the chalkboard: purple, faintly gridded, with today's date written down its right edge and 「還有 N 天」 to the next event, the way every class counts down to 學測. A board is paint and chalk only and ends on its own edge, and the footer is the last board. Staff work in the same room. The admin console's sidebar is a strip of board, and the work happens on paper beside it.\n\nThe identity comes from the term and changes with it. The 81st term's logo (`src/assets/brand/logo-81.webp`: logo purple, logo gold, and a gold line drawing of 紅樓) supplies the board colour, the one interactive tint, the gold of chalk headings and the 紅樓 drawing that sits faintly on the boards like an old lesson not quite erased. A new term brings a new logo. The system is built so the next term's colours replace these two, and the rest of the room stays as it is.\n\nTwo looks are rejected on purpose. The first is the previous site, which looked like iOS Settings: coloured icon tiles, grey grouped lists, dark mode, cramped and generic, with nothing of 建中 in it. The second is the default government-portal front: a banner carousel over a uniform grid of rounded image cards. Both go on the Don't list below.",
+    "keyCharacteristics": [
+      "Light only: a warm wall (`ground`), paper notices (`paper`) and aubergine boards (`board`) with chalk-white and gold writing.",
+      "Two hands: LXGW WenKai TC for anything written on a board or used as a heading; the device's own sans for everything you read.",
+      "Paper hangs slightly crooked and is held by a magnet whose colour names its branch.",
+      "On public pages, state is marked by hand: a stamp, a chalk ring, a gold underline. Status badges belong to the admin console.",
+      "Boards are bare painted surfaces with no trim, no tray and no imitation materials. The 紅樓 line drawing is ghosted on them, except the footer, whose logo already shows it.",
+      "Public pages are for reading and the admin console is for operating. Both use the same tokens."
+    ],
+    "rules": [
+      {
+        "name": "The Term Swap Rule",
+        "body": "`--term-purple` and `--term-gold` are the 81st logo's colours, not the council's permanent palette. Every term-specific colour goes through them, so a new term changes those two values along with `logo-81.webp`, `redhouse-lines.webp` (re-keyed in the new gold) and `src/assets/emblems/executive.webp` (which carries the term number). `--tint-hover`, `--tint-soft`, `--pressed`, `--focus` and the `::selection` gold are computed from them with `color-mix()`, and app.scss points Quasar's `--q-primary`/`--q-accent`/`--q-info` at them, so those follow automatically. Still written out by hand, and to be re-chosen in the same change: `--term-gold-hover` (#ecd894), `--board` and `--board-deep`, and `$primary`/`$info`/`$accent`/`$dark` in `quasar.variables.scss`.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Tint Rule",
+        "body": "On paper, logo purple is the only colour that means \"you can act on this\". Gold is chalk: as text or line it appears only on a board or over the photograph, never on paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Fill Rule",
+        "body": "A filled gold shape always means a button (申訴). Anything else in gold, including the term label, is outlined or written in gold, never filled.",
+        "section": "colors"
+      },
+      {
+        "name": "The Magnet Code Rule",
+        "body": "A magnet colour names a branch and nothing else. Brick, blue and gold do not double as status, category or decoration. A notice or event takes the magnet of its issuing unit's branch, and an item with no unit takes neutral mauve.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Hands Rule",
+        "body": "If it is written on a board, or it is a heading, it is in the chalk hand. If you read it for longer than a line, it is in the device's sans. WenKai never sets paragraphs, and the heavy Noto Sans TC appears only once, on the photo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Read and Operate Rule",
+        "body": "Public pages are for reading: photographs, boards, notices, the branch map, generous rhythm and a single reading column. The admin console is for operating: a fixed 264px board sidebar, a 920px paper work column, ruled groups, forms, sheets, badges and counts. There is no hero, no tilted paper and no photography in the console. The two modes share every token, so staff never feel they have left the building.",
+        "section": "layout"
+      },
+      {
+        "name": "The Bare Board Rule",
+        "body": "A board is painted aubergine with chalk on it and nothing else: no trim, no tray, no frame, no wood, metal or other imitation material. It ends on its own edge. The 紅樓 line drawing (`redhouse-lines.webp`) is ghosted on the 近期活動 board, the inner-page title band and the phone menu at 16 to 22% opacity with a radial mask. It sits off to one edge, partly cropped, and never centred behind the text. The footer goes without it because its logo already shows the drawing.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper Lifts, Boards Don't Rule",
+        "body": "Shadows belong to things posted on the wall: paper and the small board-coloured members plate, which hangs like a sign. A board band never casts a shadow. Board-coloured overlays (sheets, notifications, the admin sidebar sliding in on phones) take the sheet shadow because they float above the page, not because they are boards.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Nothing Hangs Straight Rule",
+        "body": "Only things placed by hand tilt: paper notices, stamps, chalk rings and the chalk underline. Boards, controls, rows and text blocks stay square to the page.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Marked by Hand Rule",
+        "body": "State is written on, not switched on. A pinned notice gets a 5px purple top edge and a crooked, outlined 置頂 stamp. Today is circled in chalk, and the chalk ring is reserved for today. The current page is underlined in gold chalk in the header, wiped to a chalk slab in the admin sidebar, and written in gold in the phone menu.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** route every term colour through `--term-purple` (#775c7f) and `--term-gold` (#e3cb80), and when the term changes, swap them together with `logo-81.webp`, `redhouse-lines.webp`, `src/assets/emblems/executive.webp` and the derived values named in the Term Swap Rule.",
+      "**Do** let every board end on its own edge, and ghost the 紅樓 line drawing on the 近期活動 board, the title band and the phone menu at 16 to 22% opacity, off to one edge.",
+      "**Do** hang announcements as square-cut paper notices held by a flat magnet disc in their branch's colour: executive #c0492f, legislative #3f6fa8, judicial #d9a93a, neutral #8d6f96. Put the unit and date in the foot as 「unit.short · date」.",
+      "**Do** mark state by hand: a 5px purple top edge and an outlined 置頂 stamp rotated -4deg for pinned notices, a chalk ring for today only, and a gold chalk underline for the current page.",
+      "**Do** write board text and headings in LXGW WenKai TC and keep reading text on the system sans at 17px (1.6 leading, or 1.8 in the reading column). Author font sizes in px and let `postcss-pxtorem` ship them as rem.",
+      "**Do** open every inner page with the board band and its chalk title, and keep the home order: 紅樓 hero, notices, agenda board, branch map, 常用, footer board.",
+      "**Do** keep logo purple as the only interactive colour on paper. Use gold as text only on a board or the photograph, and fill with gold only for a button.",
+      "**Do** credit the arcade photograph (Yu tptw, Wikimedia Commons, CC BY-SA 4.0) under the image, and ship every raster with its `.json` provenance sidecar.",
+      "**Do** keep the admin console in the same world, with a board sidebar and paper work surface. It stays in Operate mode: dense ruled groups, forms in sheets, no hero.",
+      "**Do** respect `prefers-reduced-motion` (all motion collapses to 0.01ms and the branch map stays static) and `prefers-contrast: more` (ink-2 becomes #3c3242, rules 40%, tint var(--tint-hover) #5f4a66)."
+    ],
+    "donts": [
+      "**Don't** bring back the iOS-Settings look: coloured rounded-square icon tiles in front of rows, grey grouped-list backgrounds with white inset cells, or SF-style large titles on an empty grey page. Ruled paper groups on the warm wall are the replacement.",
+      "**Don't** add a dark theme or follow `prefers-color-scheme: dark`. The site is light only. Dark surfaces exist only as boards inside the light page.",
+      "**Don't** build a government-portal front: a banner carousel over a uniform grid of rounded image cards. Notices are tilted paper with branch-coloured dots, and the branches are a diagram.",
+      "**Don't** use a council group photo or photos of people. The owner said \"do not use our photo\". 紅樓 is the photographic subject.",
+      "**Don't** use magnet colours for status, alerts, categories or decoration. They name branches only.",
+      "**Don't** give magnets a gloss highlight, bevel or inset shadow, and don't trim a board with a chalk tray, frame or imitation wood or metal.",
+      "**Don't** fill the term label or any other non-button in gold, and don't put a unit label above a notice's title.",
+      "**Don't** set gold text on paper (it fails contrast), and don't add a second interactive hue beside logo purple.",
+      "**Don't** use the chalk ring for anything but today.",
+      "**Don't** set paragraphs in WenKai, or use Noto Sans TC 900 anywhere but the home title.",
+      "**Don't** tilt boards, controls, rows or text blocks. Only hand-placed things (notices, stamps, chalk marks) hang crooked.",
+      "**Don't** give a board band a drop shadow or round its corners in the page flow. The admin title panel's 8px corners are the console's one exception.",
+      "**Don't** hard-code the 81st term's purple or gold in new styles. Reach for the tokens, so the next term can swap them."
+    ]
+  }
+}

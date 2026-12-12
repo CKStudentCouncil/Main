@@ -1,0 +1,118 @@
+@use '../tokens' as *;
+
+.unit-grid {
+  display: grid;
+  gap: 36px;
+
+  @include regular {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+  }
+}
+
+.duties {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .list-row {
+    --row-inset: 30px;
+    align-items: flex-start;
+  }
+}
+
+.duty-dot {
+  flex: none;
+  margin-top: 3px;
+  font-size: 18px;
+  color: var(--tint);
+}
+
+.person {
+  gap: 16px;
+}
+
+.position {
+  flex: none;
+  width: 5.5em;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.gap {
+  margin-top: 32px;
+}
+
+// The unit's own description, as a short reading column under the title.
+.about {
+  max-width: $reading-width;
+  margin-bottom: 40px;
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+
+  p + p {
+    margin-top: 12px;
+  }
+
+  .about-lead {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+}
+
+// Past leaders: the term on the left, the people running across.
+.ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledger-row {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+
+  & + & {
+    border-top: 1px solid var(--rule);
+  }
+
+  @include regular {
+    grid-template-columns: 11em minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+  }
+}
+
+.ledger-term {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.ledger-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.ledger-person {
+  color: var(--ink);
+
+  .position {
+    width: auto;
+    margin-right: 8px;
+    font-size: 13px;
+  }
+}
+
+.ledger-note {
+  margin-left: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+}

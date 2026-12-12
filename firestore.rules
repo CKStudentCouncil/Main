@@ -1,0 +1,356 @@
+rules_version = '2';
+
+// cksc.tw — 臺北市立建國高級中學班聯會 official website.
+//
+// Roles, lowest to highest (users/{uid}.role):
+//   admin       (1) all content: announcements, events, documents, officers;
+//                   reads and answers complaints
+//   super_admin (2) + invites and manages admin / super_admin accounts,
+//                   edits site settings, deletes complaints
+//   developer   (3) + the only role that can grant developer or touch an
+//                   account or invite that has it
+// Nobody changes their own role or deletes their own account, so a developer
+// can only be removed by another developer who stays: there is always one.
+// The client mirrors this ladder (src/services/auth.ts) for navigation only.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===================================================== helpers
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function pendingPath(email) {
+      return /databases/$(database)/documents/pendingUsers/$(email);
+    }
+
+    function guardPath(uid) {
+      return /databases/$(database)/documents/complaintGuards/$(uid);
+    }
+
+    function roleRank() {
+      return signedIn() && exists(userPath(request.auth.uid))
+        ? { 'admin': 1, 'super_admin': 2, 'developer': 3 }
+            .get(get(userPath(request.auth.uid)).data.get('role', ''), 0)
+        : 0;
+    }
+
+    function isAdmin() {
+      return roleRank() >= 1;
+    }
+
+    function isSuperAdmin() {
+      return roleRank() >= 2;
+    }
+
+    function isDeveloper() {
+      return roleRank() >= 3;
+    }
+
+    function isStaffRole(role) {
+      return role in ['admin', 'super_admin', 'developer'];
+    }
+
+    function canGrantRole(role) {
+      return isSuperAdmin() && isStaffRole(role) && (role != 'developer' || isDeveloper());
+    }
+
+    function canManageExisting() {
+      return isSuperAdmin()
+        && (resource == null || resource.data.get('role', '') != 'developer' || isDeveloper());
+    }
+
+    function signedInEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function onlyChanges(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    function str(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    function httpUrl(value) {
+      return value is string && value.size() <= 2000 && value.matches('^https?://[^ ]+$');
+    }
+
+    function optionalUrl(value) {
+      return value == '' || httpUrl(value);
+    }
+
+    function unitKey(value) {
+      return value in ['chair', 'rights', 'activity', 'general', 'service', 'publicity', 'pr', 'it',
+                       'secretary', 'election', 'assembly', 'judiciary'];
+    }
+
+    function termKey(value) {
+      return value is string && value.matches('^[0-9]{2,3}-[12]$');
+    }
+
+    function publishStatus(value) {
+      return value in ['draft', 'published'];
+    }
+
+    function sampleFlag(data) {
+      return data.get('sample', false) is bool;
+    }
+
+    // createdAt/createdBy are fixed at creation; updatedAt/updatedBy are
+    // stamped on every write (src/services/content.ts saveRecord).
+    function stamped() {
+      let d = request.resource.data;
+      return d.updatedAt == request.time
+        && d.updatedBy == request.auth.uid
+        && (resource == null
+              ? d.createdAt == request.time && d.createdBy == request.auth.uid
+              : d.createdAt == resource.data.createdAt && d.createdBy == resource.data.createdBy);
+    }
+
+    // ===================================================== staff accounts
+
+    // Everyone signs in with Google; only staff have a users/{uid} document.
+    match /users/{userId} {
+      allow get: if (signedIn() && request.auth.uid == userId) || isSuperAdmin();
+      allow list: if isSuperAdmin();
+
+      // An invited staff member activates their own account on first sign-in,
+      // the only way an account is created: the role and name come from the
+      // invite, which is deleted in the same batch so it works once.
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true
+        && exists(pendingPath(signedInEmail()))
+        && !existsAfter(pendingPath(signedInEmail()))
+        && request.resource.data.role == get(pendingPath(signedInEmail())).data.role
+        && request.resource.data.get('name', '') == get(pendingPath(signedInEmail())).data.get('name', '')
+        && request.resource.data.email == signedInEmail()
+        && request.resource.data.uid == userId
+        && request.resource.data.keys().hasOnly(
+             ['email', 'displayName', 'photoURL', 'name', 'role', 'uid', 'createdAt', 'updatedAt']);
+
+      // Managers may change others' roles within their reach; everyone may
+      // refresh their own Google profile, never their role.
+      allow update: if (
+        canManageExisting()
+        && canGrantRole(request.resource.data.role)
+        && userId != request.auth.uid
+        && onlyChanges(['role', 'updatedAt'])
+      ) || (
+        signedIn()
+        && request.auth.uid == userId
+        && onlyChanges(['email', 'displayName', 'photoURL', 'updatedAt'])
+        && request.resource.data.email == signedInEmail()
+      );
+
+      allow delete: if canManageExisting() && userId != request.auth.uid;
+    }
+
+    // Invites, keyed by lower-case e-mail. An invitee reads only their own.
+    match /pendingUsers/{email} {
+      allow get: if isSuperAdmin() || (
+        signedIn()
+        && request.auth.token.email_verified == true
+        && signedInEmail() == email
+      );
+      allow list: if isSuperAdmin();
+
+      allow create, update: if canManageExisting()
+        && canGrantRole(request.resource.data.role)
+        && email == email.lower()
+        && request.resource.data.email == email
+        && str(request.resource.data.get('name', ''), 0, 40)
+        && request.resource.data.invitedBy == request.auth.uid
+        && request.resource.data.keys().hasOnly(
+             ['email', 'name', 'role', 'invitedBy', 'invitedByName', 'createdAt']);
+
+      // The invitee consumes their own invite only while activating.
+      allow delete: if canManageExisting() || (
+        signedIn()
+        && signedInEmail() == email
+        && !exists(userPath(request.auth.uid))
+        && existsAfter(userPath(request.auth.uid))
+      );
+    }
+
+    // ===================================================== public content
+
+    match /announcements/{id} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update: if isAdmin() && validAnnouncement();
+      allow delete: if isAdmin();
+    }
+
+    function validAnnouncement() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['title', 'body', 'unit', 'coverUrl', 'pinned', 'status', 'publishedAt',
+                               'authorName', 'sample', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'])
+        && str(d.title, 1, 120)
+        && str(d.body, 0, 20000)
+        && unitKey(d.unit)
+        && optionalUrl(d.coverUrl)
+        && d.pinned is bool
+        && publishStatus(d.status)
+        && d.publishedAt is timestamp
+        && str(d.authorName, 0, 60)
+        && sampleFlag(d)
+        && stamped();
+    }
+
+    match /events/{id} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update: if isAdmin() && validEvent();
+      allow delete: if isAdmin();
+    }
+
+    function validEvent() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['title', 'description', 'location', 'unit', 'startAt', 'endAt', 'allDay',
+                               'link', 'status', 'sample', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'])
+        && str(d.title, 1, 120)
+        && str(d.description, 0, 4000)
+        && str(d.location, 0, 80)
+        && unitKey(d.unit)
+        && d.startAt is timestamp
+        && (d.endAt == null || (d.endAt is timestamp && d.endAt >= d.startAt))
+        && d.allDay is bool
+        && optionalUrl(d.link)
+        && publishStatus(d.status)
+        && sampleFlag(d)
+        && stamped();
+    }
+
+    match /documents/{id} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update: if isAdmin() && validDocument();
+      allow delete: if isAdmin();
+    }
+
+    function validDocument() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['title', 'kind', 'term', 'unit', 'url', 'date', 'note', 'status',
+                               'sample', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'])
+        && str(d.title, 1, 120)
+        && d.kind in ['budget', 'accounts', 'publication']
+        && termKey(d.term)
+        && unitKey(d.unit)
+        && httpUrl(d.url)
+        && d.date is timestamp
+        && str(d.note, 0, 80)
+        && publishStatus(d.status)
+        && sampleFlag(d)
+        && stamped();
+    }
+
+    // Rosters are public by law (行政部門組織法 第 9 條).
+    match /officers/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validOfficer();
+      allow delete: if isAdmin();
+    }
+
+    function validOfficer() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['term', 'unit', 'position', 'name', 'detail', 'order', 'sample',
+                               'createdAt', 'updatedAt', 'createdBy', 'updatedBy'])
+        && termKey(d.term)
+        && unitKey(d.unit)
+        && str(d.position, 1, 20)
+        && str(d.name, 1, 40)
+        && str(d.detail, 0, 30)
+        && d.order is int && d.order >= 0 && d.order <= 999
+        && sampleFlag(d)
+        && stamped();
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if docId == 'site' && isSuperAdmin() && validSettings();
+    }
+
+    function validSettings() {
+      let d = request.resource.data;
+      let ig = d.instagram;
+      return d.keys().hasOnly(['currentTerm', 'terms', 'lead', 'email', 'instagram', 'updatedAt', 'updatedBy'])
+        && termKey(d.currentTerm)
+        && d.terms is list && d.terms.size() >= 1 && d.terms.size() <= 80
+        && d.currentTerm in d.terms
+        && str(d.lead, 1, 60)
+        && str(d.email, 0, 120)
+        && ig is map
+        && ig.keys().hasOnly(['council', 'assembly', 'judiciary', 'election'])
+        && str(ig.get('council', ''), 0, 30)
+        && str(ig.get('assembly', ''), 0, 30)
+        && str(ig.get('judiciary', ''), 0, 30)
+        && str(ig.get('election', ''), 0, 30)
+        && d.updatedAt == request.time
+        && d.updatedBy == request.auth.uid;
+    }
+
+    // ===================================================== complaints
+
+    // One guard per uid. It moves forward at most once a minute, and a
+    // complaint can only be filed in the same batch that moves it.
+    match /complaintGuards/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastAt'])
+        && request.resource.data.lastAt == request.time;
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastAt'])
+        && request.resource.data.lastAt == request.time
+        && resource.data.lastAt + duration.value(60, 's') <= request.time;
+    }
+
+    // Visitors file complaints with an anonymous uid; only staff and the
+    // submitter can read one. The reply is shown to the submitter, so the
+    // document holds nothing staff-internal.
+    match /complaints/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if signedIn()
+        && validNewComplaint()
+        && getAfter(guardPath(request.auth.uid)).data.lastAt == request.time;
+
+      allow update: if isAdmin()
+        && onlyChanges(['status', 'reply', 'handledBy', 'handledByName', 'updatedAt'])
+        && request.resource.data.status in ['new', 'processing', 'closed']
+        && str(request.resource.data.reply, 0, 4000)
+        && request.resource.data.handledBy == request.auth.uid
+        && str(request.resource.data.handledByName, 0, 60)
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isSuperAdmin();
+    }
+
+    function validNewComplaint() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'subject', 'body', 'unit', 'anonymous', 'name', 'className', 'contact',
+                               'status', 'reply', 'handledBy', 'handledByName', 'createdAt', 'updatedAt'])
+        && d.uid == request.auth.uid
+        && str(d.subject, 1, 80)
+        && str(d.body, 10, 4000)
+        && (unitKey(d.unit) || d.unit == 'other')
+        && d.anonymous is bool
+        && str(d.name, 0, 40)
+        && str(d.className, 0, 20)
+        && str(d.contact, 0, 120)
+        && (!d.anonymous || (d.name == '' && d.className == '' && d.contact == ''))
+        && d.status == 'new'
+        && d.reply == ''
+        && d.handledBy == ''
+        && d.handledByName == ''
+        && d.createdAt == request.time
+        && d.updatedAt == request.time;
+    }
+  }
+}

@@ -1,0 +1,69 @@
+@use '../tokens' as *;
+
+// Issuer, date and pin, in chalk under the title on the board.
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--chalk-2);
+}
+
+.issuer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--chalk) !important;
+}
+
+// The same crooked 置頂 stamp as on the home notices, in gold on the board.
+.pinned {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1.5px solid var(--term-gold);
+  border-radius: 3px;
+  font-family: var(--font-chalk);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--term-gold);
+  transform: rotate(-4deg);
+}
+
+// One reading column on a sheet of paper.
+.article {
+  max-width: $reading-width;
+  margin: 0 auto;
+}
+
+.cover {
+  width: 100%;
+  margin-bottom: 32px;
+  border-radius: var(--radius-card);
+  background: var(--fill);
+  box-shadow: var(--shadow-paper);
+}
+
+.article-body {
+  padding: 28px 22px;
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-paper);
+
+  @include regular {
+    padding: 44px 52px;
+  }
+}
+
+.article-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  font-size: 15px;
+  font-weight: 600;
+}

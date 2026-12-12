@@ -1,0 +1,38 @@
+@use '../tokens' as *;
+
+.roster {
+  display: grid;
+  gap: 28px;
+
+  @include regular {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    align-items: start;
+  }
+}
+
+.unit-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+
+  a {
+    color: var(--ink);
+  }
+}
+
+.person {
+  gap: 16px;
+}
+
+.position {
+  flex: none;
+  width: 5.5em;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.legal {
+  margin-top: 32px;
+}

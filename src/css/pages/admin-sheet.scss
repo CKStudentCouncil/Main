@@ -1,0 +1,23 @@
+// Pages that edit records in a sheet (QDialog). Scoped attributes still
+// apply to teleported dialog content, so these rules reach the sheet.
+.gap {
+  margin-top: 24px;
+}
+
+.grow {
+  flex: 1 !important;
+  width: auto !important;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.form-row > label {
+  width: 72px;
+}
+
+.field-error {
+  padding-left: 0;
+  margin-top: 16px;
+}

@@ -1,0 +1,36 @@
+// Reading column: 17px body, generous CJK leading, ~40 characters a line.
+.rich {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+
+  p,
+  ul {
+    margin: 0 0 1.1em;
+  }
+
+  h2 {
+    margin: 1.8em 0 0.6em;
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  ul {
+    padding-left: 1.25em;
+  }
+
+  li + li {
+    margin-top: 0.35em;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--tint) 40%, transparent);
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
