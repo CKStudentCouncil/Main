@@ -1,0 +1,153 @@
+@use '../tokens' as *;
+
+// The whole page is board, so the transparent header reads over it the way
+// it does over PageTitle; tickets.cksc.tw's dark page with amber becomes
+// chalk with the term gold.
+.about {
+  overflow: hidden;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + 64px) var(--gutter) 88px;
+
+  @include regular {
+    padding-top: calc(var(--header-h) + 104px);
+    padding-bottom: 120px;
+  }
+}
+
+.about-ghost {
+  right: -160px;
+  top: 40px;
+  width: 460px;
+  opacity: 0.12;
+
+  @include regular {
+    right: max(-80px, calc(50vw - 720px));
+    width: 620px;
+  }
+}
+
+.about-card {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--term-gold);
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-family: var(--font-chalk);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.about-card > p:not(.eyebrow) {
+  max-width: 34em;
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--chalk-2);
+}
+
+.about-section {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(244, 241, 234, 0.18);
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-family: var(--font-chalk);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--term-gold);
+}
+
+.contact ul,
+.member ul {
+  display: grid;
+  gap: 10px;
+}
+
+.contact li {
+  font-size: 15px;
+  color: var(--chalk-2);
+}
+
+.mono {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--term-gold) !important;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+
+  @include hover {
+    text-decoration: underline;
+  }
+}
+
+.member + .member {
+  margin-top: 24px;
+}
+
+.member-name {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--chalk);
+}
+
+.member li {
+  font-size: 15px;
+  // chalk-3 is only about 3.7:1 on the board; this is about 5.4:1.
+  color: rgba(244, 241, 234, 0.68);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 11px 24px;
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  background: var(--term-gold);
+  color: var(--ink) !important;
+  transition: background-color 0.25s var(--ease-out);
+
+  @include hover {
+    background: var(--term-gold-hover);
+    text-decoration: none;
+  }
+}
+

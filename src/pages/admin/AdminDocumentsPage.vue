@@ -6,7 +6,16 @@
       </template>
     </PageTitle>
 
-    <div class="group">
+    <div v-if="showImport" class="group">
+      <button class="list-row" type="button" :disabled="importing" @click="importArchive">
+        <div class="row-body">
+          <div class="row-title tint">匯入舊網站刊物</div>
+          <div class="row-sub">《建中人》、《建社望友》與特刊共 {{ missing.length }} 份，已在網站上的不會重複</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="group" :class="{ gap: showImport }">
       <div v-if="loading" class="list-row"><div class="skeleton" style="height: 20px; width: 60%" /></div>
       <button v-for="d in shown" :key="d.id" class="list-row has-tile" type="button" @click="openEditor(d)">
         <UnitTile :unit="d.unit" />
@@ -106,7 +115,15 @@ import EmptyState from 'components/EmptyState.vue';
 import PageTitle from 'components/PageTitle.vue';
 import UnitTile from 'components/UnitTile.vue';
 import { DOC_KINDS, DOC_SHELVES, TERM_PATTERN, UNITS, docKindLabel, termLabel } from 'src/data/org';
-import { listAll, removeRecord, saveDocument, site, type DocumentInput } from 'src/services/content';
+import {
+  importArchiveDocuments,
+  listAll,
+  missingArchiveDocuments,
+  removeRecord,
+  saveDocument,
+  site,
+  type DocumentInput,
+} from 'src/services/content';
 import { confirmAction, toast, toastError } from 'src/utils/dialogs';
 import { formatDate, fromLocalInput, isHttpUrl, toDateInput } from 'src/utils/format';
 import type { CouncilDocument, DocShelf } from 'src/types/models';
@@ -133,6 +150,26 @@ const knownTerms = computed(() =>
 );
 const shown = computed(() => items.value.filter((d) => DOC_SHELVES[props.shelf].kinds.includes(d.kind)));
 
+// Old-site publications that are not filed yet (刊物 shelf only).
+const missing = ref<Awaited<ReturnType<typeof missingArchiveDocuments>>>([]);
+const importing = ref(false);
+const showImport = computed(() => props.shelf === 'publications' && !loading.value && missing.value.length > 0);
+
+async function importArchive() {
+  const n = missing.value.length;
+  if (!(await confirmAction({ title: `匯入 ${n} 份舊網站刊物？`, message: '會以文宣股名義公開到刊物頁，之後可個別編輯或刪除', ok: '匯入' })))
+    return;
+  importing.value = true;
+  try {
+    toast(`已匯入 ${await importArchiveDocuments(missing.value)} 份`);
+  } catch (e) {
+    toastError(e);
+  } finally {
+    importing.value = false;
+    await load();
+  }
+}
+
 const blank = (): DocumentInput => ({
   title: '',
   kind: DOC_SHELVES[props.shelf].kinds[0]!,
@@ -151,6 +188,7 @@ async function load() {
   try {
     const all = await listAll<CouncilDocument>('documents');
     items.value = all.sort((a, b) => b.date.toMillis() - a.date.toMillis());
+    missing.value = await missingArchiveDocuments(all.map((d) => d.url));
   } catch (e) {
     toastError(e);
   } finally {

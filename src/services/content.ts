@@ -216,6 +216,31 @@ export function saveDocument(id: string | null, data: DocumentInput): Promise<st
   return saveRecord('documents', id, data);
 }
 
+/** Old-site publications (src/data/archive.ts) whose url is not on the site yet. */
+export async function missingArchiveDocuments(existingUrls: Iterable<string>) {
+  const { PUBLICATION_ARCHIVE } = await import('src/data/archive');
+  const have = new Set(existingUrls);
+  return PUBLICATION_ARCHIVE.filter((d) => !have.has(d.url));
+}
+
+/** Files the given old-site publications as published 刊物. Returns how many were written. */
+export async function importArchiveDocuments(list: Awaited<ReturnType<typeof missingArchiveDocuments>>): Promise<number> {
+  for (const d of list) {
+    const [y = 0, m = 1, day = 1] = d.date.split('-').map(Number);
+    await saveDocument(null, {
+      title: d.title,
+      kind: 'publication',
+      term: d.term,
+      unit: d.unit,
+      url: d.url,
+      date: Timestamp.fromDate(new Date(y, m - 1, day, 12)),
+      note: '',
+      status: 'published',
+    });
+  }
+  return list.length;
+}
+
 // ---------------------------------------------------------------- officers
 
 const UNIT_ORDER = new Map(UNITS.map((u, i) => [u.key, i]));

@@ -326,6 +326,19 @@ main {
   color: var(--chalk-2);
 }
 
+// The developer credit leads to /about; it stays quiet until hovered.
+.footer-lead .footer-credit {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--chalk-line);
+  text-underline-offset: 3px;
+
+  @include hover {
+    color: var(--chalk);
+    text-decoration-color: currentColor;
+  }
+}
+
 .footer-col {
   display: grid;
   align-content: start;

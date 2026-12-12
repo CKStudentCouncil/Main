@@ -7,7 +7,7 @@ declare module 'vue-router' {
     /** Requires a staff account at or above this role. */
     role?: Role;
     /** Active bottom-tab / nav key for public pages. */
-    tab?: 'home' | 'news' | 'events' | 'org' | 'finance' | 'publications';
+    tab?: 'home' | 'news' | 'events' | 'org' | 'finance' | 'publications' | 'about';
   }
 }
 
@@ -51,6 +51,7 @@ const routes: RouteRecordRaw[] = [
       },
       // Old combined page; keep shared links working.
       { path: 'documents', redirect: { name: 'finance' } },
+      { path: 'about', name: 'about', component: () => import('pages/AboutPage.vue'), meta: { title: '關於', tab: 'about' } },
       { path: 'complaint', name: 'complaint', component: () => import('pages/ComplaintPage.vue'), meta: { title: '申訴窗口' } },
       { path: ':catchAll(.*)*', name: 'not-found', component: () => import('pages/NotFoundPage.vue'), meta: { title: '找不到頁面' } },
     ],

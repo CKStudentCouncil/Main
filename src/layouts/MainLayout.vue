@@ -68,7 +68,9 @@
           <img class="footer-logo" :src="logo" alt="" width="72" height="72" loading="lazy" />
           <p class="footer-name">{{ COUNCIL_NAME }}</p>
           <p class="footer-lead">{{ site.settings.lead }}</p>
-          <p class="footer-lead">Developed by Chris Sun</p>
+          <p class="footer-lead">
+            <router-link class="footer-credit" :to="{ name: 'about' }">Developed by Chris Sun</router-link>
+          </p>
         </div>
 
         <nav class="footer-col" aria-label="Navigation">
@@ -123,6 +125,7 @@ const TABS = [
   { key: 'org', label: '組織', to: { name: 'org' } },
   { key: 'publications', label: '刊物', to: { name: 'publications' } },
   { key: 'finance', label: '預決算', to: { name: 'finance' } },
+  { key: 'about', label: '關於', to: { name: 'about' } },
 ] as const;
 
 const MENU = [
