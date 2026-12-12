@@ -280,7 +280,7 @@ service cloud.firestore {
       let ig = d.instagram;
       return d.keys().hasOnly(['currentTerm', 'terms', 'lead', 'email', 'instagram', 'updatedAt', 'updatedBy'])
         && termKey(d.currentTerm)
-        && d.terms is list && d.terms.size() >= 1 && d.terms.size() <= 80
+        && d.terms is list && d.terms.size() >= 1 && d.terms.size() <= 200
         && d.currentTerm in d.terms
         && str(d.lead, 1, 60)
         && str(d.email, 0, 120)
