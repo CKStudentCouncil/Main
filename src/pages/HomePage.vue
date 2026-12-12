@@ -169,7 +169,6 @@ import BranchMap from 'components/BranchMap.vue';
 // Announcements are not used for now.
 // import EmptyState from 'components/EmptyState.vue';
 // import NoticeSlip from 'components/NoticeSlip.vue';
-import { HIGHLIGHTS } from 'src/data/highlights';
 import { SYSTEMS, termLabel, unitOf } from 'src/data/org';
 import { listEvents, site } from 'src/services/content';
 import { boardDate, daysUntil, formatFullDate, formatWeekday, toDate } from 'src/utils/format';
@@ -209,24 +208,17 @@ interface BoardItem {
   href: string;
 }
 
-// Staff events plus the year's highlights (src/data/highlights.ts) still to
-// come, soonest first. null while events load.
+// Upcoming events, soonest first; null while they load. An event with a link
+// opens it (the dance opens tickets.cksc.tw), others open /events.
 const items = computed<BoardItem[] | null>(() => {
   if (!events.value) return null;
-  const fromEvents = events.value.flatMap((e): BoardItem[] => {
+  return events.value.flatMap((e): BoardItem[] => {
     const at = toDate(e.startAt);
     if (!at) return [];
     const unit = unitOf(e.unit);
     const meta = [unit?.short, formatWeekday(at), e.location].filter(Boolean).join(' · ');
-    return [{ id: e.id, title: e.title, at, meta, branch: unit?.branch ?? null, href: '' }];
+    return [{ id: e.id, title: e.title, at, meta, branch: unit?.branch ?? null, href: e.link }];
   });
-  const fromHighlights = HIGHLIGHTS.flatMap((h): BoardItem[] => {
-    const at = new Date(`${h.date}T12:00:00+08:00`);
-    if ((daysUntil(at) ?? -1) < 0) return [];
-    const meta = [formatWeekday(at), h.location].filter(Boolean).join(' · ');
-    return [{ id: h.id, title: h.title, at, meta, branch: 'executive', href: h.url }];
-  });
-  return [...fromHighlights, ...fromEvents].sort((a, b) => a.at.getTime() - b.at.getTime()).slice(0, 4);
 });
 
 const today = boardDate();
