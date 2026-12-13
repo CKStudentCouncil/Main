@@ -78,7 +78,7 @@ jobs:
 
       - name: Build website
         env:
-          # Production follows the Pages URL: "/" on the cksc.tw custom domain,
+          # Production follows the Pages URL: "/" on the www.cksc.tw custom domain,
           # "/<repo>/" on github.io. Pull requests build the project path.
           BASE_PATH: ${{ steps.pages.outcome == 'success' && format('{0}/', steps.pages.outputs.base_path) || format('/{0}/', github.event.repository.name) }}
         run: npm run build

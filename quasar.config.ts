@@ -3,7 +3,7 @@ import { defineConfig } from '#q-app';
 
 export default defineConfig((ctx) => {
   // GitHub Pages serves a project repo under /<repo>/ until a custom domain
-  // (cksc.tw) is attached; the deploy workflow passes the real base path.
+  // (www.cksc.tw) is attached; the deploy workflow passes the real base path.
   const basePath = process.env.BASE_PATH || '/';
 
   return {
