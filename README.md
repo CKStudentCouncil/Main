@@ -61,10 +61,11 @@ Then open `/admin`.
 ```sh
 npm run typecheck
 npm run test:rules   # security rules, in the Firestore emulator (needs Java)
-npm run build        # writes dist/spa, with 404.html for GitHub Pages
+npm run test:sitemap # sitemap pages and output
+npm run build        # writes dist/spa, with 404.html, sitemap.xml and robots.txt
 ```
 
-The GitHub Actions workflow runs all three on every pull request and push to `main`.
+The GitHub Actions workflow runs all four on every pull request and push to `main`.
 
 ## One-time Firebase setup (`cksc-main`)
 
@@ -90,7 +91,7 @@ The first developer can load labelled sample content from **網站設定 → 開
 
 ## Deploying (GitHub Pages)
 
-[.github/workflows/deploy.yml](.github/workflows/deploy.yml) builds and deploys every push to `main`.
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml) builds and deploys every push to `main`, and once a day so `sitemap.xml` follows content edited in the staff console. The sitemap lists the public pages, one per unit, with `lastmod` from the published content in Firestore (`scripts/generate-sitemap.ts`). Add a new public page to `STATIC_PATHS` in `scripts/sitemap.ts`; the sitemap test fails until you do.
 
 1. **Settings → Pages → Source**: GitHub Actions.
 2. **Settings → Pages → Custom domain**: `www.cksc.tw`, then enable **Enforce HTTPS** once the certificate is issued.
