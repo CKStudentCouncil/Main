@@ -69,7 +69,7 @@ The GitHub Actions workflow runs all three on every pull request and push to `ma
 ## One-time Firebase setup (`cksc-main`)
 
 1. **Authentication → Sign-in method**: enable **Google**, which staff use, and **Anonymous**, which the complaint form uses.
-2. **Authentication → Settings → Authorized domains**: add `cksc.tw` and `ckstudentcouncil.github.io`.
+2. **Authentication → Settings → Authorized domains**: add `www.cksc.tw` and `ckstudentcouncil.github.io`.
 3. **Firestore**: the `(default)` database in `asia-east1` (Taiwan), as set in `firebase.json`.
 4. Deploy the rules and indexes:
 
@@ -93,14 +93,14 @@ The first developer can load labelled sample content from **網站設定 → 開
 [.github/workflows/deploy.yml](.github/workflows/deploy.yml) builds and deploys every push to `main`.
 
 1. **Settings → Pages → Source**: GitHub Actions.
-2. **Settings → Pages → Custom domain**: `cksc.tw`, then enable **Enforce HTTPS** once the certificate is issued.
+2. **Settings → Pages → Custom domain**: `www.cksc.tw`, then enable **Enforce HTTPS** once the certificate is issued.
 3. **DNS for cksc.tw** (Cloudflare): replace the apex records that point at Google Sites with GitHub Pages' addresses, set to **DNS only** (grey cloud) so GitHub can issue the certificate:
    - `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`.
    - `AAAA` records to `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`.
 
    Only the apex changes. Subdomains such as `law.`, `parliament.` and `club.` keep working.
 
-The build reads the base path from GitHub Pages, so the same workflow works at `cksc.tw/` or at `ckstudentcouncil.github.io/Main/`.
+The build reads the base path from GitHub Pages, so the same workflow works at `www.cksc.tw/` or at `ckstudentcouncil.github.io/Main/`.
 
 ## Where things are
 
