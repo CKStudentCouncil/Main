@@ -10,18 +10,9 @@ import {
   signInWithCredential,
 } from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
+import { FIREBASE_CONFIG } from 'src/data/firebase';
 
-// Web config for the cksc-main project. These keys identify the project; they
-// are not secrets. Access is enforced by firestore.rules and storage.rules.
-export const firebaseApp = initializeApp({
-  apiKey: 'AIzaSyCIEwu8HzeQjg9SQFlGaXb5Q9gPn9rEhR4',
-  authDomain: 'cksc-main.firebaseapp.com',
-  projectId: 'cksc-main',
-  storageBucket: 'cksc-main.firebasestorage.app',
-  messagingSenderId: '300754736678',
-  appId: '1:300754736678:web:8a46703ee08034a7fb78e7',
-  measurementId: 'G-2FLX3YV4FF',
-});
+export const firebaseApp = initializeApp(FIREBASE_CONFIG);
 
 export const auth = initializeAuth(firebaseApp, {
   persistence: [indexedDBLocalPersistence, browserLocalPersistence],
