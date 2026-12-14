@@ -2,7 +2,7 @@ import { defineRouter } from '#q-app';
 import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router';
 import { UNIT_ABOUT } from 'src/data/about';
 import { unitOf } from 'src/data/org';
-import { pageMeta, type PageMeta } from 'src/data/seo';
+import { pageMeta, structuredDataJson, type PageMeta } from 'src/data/seo';
 import { authState, hasRole, initAuth } from 'src/services/auth';
 import { installSnapshot, recordMeta } from 'src/services/prerender';
 import routes from './routes';
@@ -21,6 +21,17 @@ function setHeadTag(selector: string, tag: 'meta' | 'link', attrs: Record<string
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
 }
 
+/** The page's schema.org data, in one <script type="application/ld+json">. */
+function setStructuredData(json: string | null) {
+  document.head.querySelectorAll('script[type="application/ld+json"]').forEach((el) => el.remove());
+  if (!json) return;
+  const el = document.createElement('script');
+  el.type = 'application/ld+json';
+  el.id = 'ld-json';
+  el.textContent = json;
+  document.head.appendChild(el);
+}
+
 function applyMeta(meta: PageMeta) {
   document.title = meta.title;
   setHeadTag('meta[name="description"]', 'meta', { name: 'description', content: meta.description });
@@ -29,6 +40,7 @@ function applyMeta(meta: PageMeta) {
   setHeadTag('meta[property="og:url"]', 'meta', meta.canonical ? { property: 'og:url', content: meta.canonical } : null);
   setHeadTag('link[rel="canonical"]', 'link', meta.canonical ? { rel: 'canonical', href: meta.canonical } : null);
   setHeadTag('meta[name="robots"]', 'meta', meta.noindex ? { name: 'robots', content: 'noindex' } : null);
+  setStructuredData(meta.noindex ? null : structuredDataJson(meta));
   recordMeta(meta);
 }
 
