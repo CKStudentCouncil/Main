@@ -4,6 +4,8 @@ import type { Role } from 'src/types/models';
 declare module 'vue-router' {
   interface RouteMeta {
     title?: string;
+    /** Search and link-preview description (src/data/seo.ts has the default). */
+    description?: string;
     /** Requires a staff account at or above this role. */
     role?: Role;
     /** Active bottom-tab / nav key for public pages. */
@@ -26,33 +28,80 @@ const routes: RouteRecordRaw[] = [
       //   meta: { title: '公告', tab: 'news' },
       // },
       { path: 'news/:id?', redirect: { name: 'home' } },
-      { path: 'events', name: 'events', component: () => import('pages/EventsPage.vue'), meta: { title: '活動', tab: 'events' } },
-      { path: 'org', name: 'org', component: () => import('pages/OrgPage.vue'), meta: { title: '組織', tab: 'org' } },
+      {
+        path: 'events',
+        name: 'events',
+        component: () => import('pages/EventsPage.vue'),
+        meta: {
+          title: '活動',
+          tab: 'events',
+          description: '建中班聯會即將舉行與已結束的活動，依月份排列：舞會、社團聯展、講座與各項競賽。',
+        },
+      },
+      {
+        path: 'org',
+        name: 'org',
+        component: () => import('pages/OrgPage.vue'),
+        meta: {
+          title: '組織',
+          tab: 'org',
+          description: '全體建中學生都是班聯會的會員。班聯會由行政部門、班代大會與評議委員會三個部門分工運作，這裡介紹每個單位與其法源。',
+        },
+      },
       { path: 'org/:unit', name: 'unit', component: () => import('pages/UnitPage.vue'), meta: { tab: 'org' } },
       {
         path: 'officers',
         name: 'officers',
         component: () => import('pages/OfficersPage.vue'),
-        meta: { title: '幹部名單', tab: 'org' },
+        meta: {
+          title: '幹部名單',
+          tab: 'org',
+          description: '建中班聯會各屆幹部名單：行政部門各股、行政秘書、選舉委員會、班代大會與評議委員會，依行政部門組織法第 9 條公開。',
+        },
       },
       {
         path: 'finance',
         name: 'finance',
         component: () => import('pages/DocumentsPage.vue'),
         props: { shelf: 'finance' },
-        meta: { title: '預決算', tab: 'finance' },
+        meta: {
+          title: '預決算',
+          tab: 'finance',
+          description: '建中班聯會依法公開的預算書與決算書，可依屆期篩選。',
+        },
       },
       {
         path: 'publications',
         name: 'publications',
         component: () => import('pages/DocumentsPage.vue'),
         props: { shelf: 'publications' },
-        meta: { title: '刊物', tab: 'publications' },
+        meta: {
+          title: '刊物',
+          tab: 'publications',
+          description: '建中班聯會出版的刊物，例如帶新生認識每一個社團的《建社望友》，可依屆期篩選。',
+        },
       },
       // Old combined page; keep shared links working.
       { path: 'documents', redirect: { name: 'finance' } },
-      { path: 'about', name: 'about', component: () => import('pages/AboutPage.vue'), meta: { title: '關於', tab: 'about' } },
-      { path: 'complaint', name: 'complaint', component: () => import('pages/ComplaintPage.vue'), meta: { title: '申訴窗口' } },
+      {
+        path: 'about',
+        name: 'about',
+        component: () => import('pages/AboutPage.vue'),
+        meta: {
+          title: '關於',
+          tab: 'about',
+          description: '關於建中班聯會會網：由班聯會維運的官方網站，以及聯絡信箱與開發團隊。',
+        },
+      },
+      {
+        path: 'complaint',
+        name: 'complaint',
+        component: () => import('pages/ComplaintPage.vue'),
+        meta: {
+          title: '申訴窗口',
+          description: '建中學生向班聯會提出申訴的窗口，可以匿名送出，只有班聯會幹部看得到，送出後可在同一裝置查看回覆。',
+        },
+      },
       { path: ':catchAll(.*)*', name: 'not-found', component: () => import('pages/NotFoundPage.vue'), meta: { title: '找不到頁面' } },
     ],
   },

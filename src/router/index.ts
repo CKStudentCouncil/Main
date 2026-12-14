@@ -1,7 +1,36 @@
 import { defineRouter } from '#q-app';
 import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router';
+import { UNIT_ABOUT } from 'src/data/about';
+import { unitOf } from 'src/data/org';
+import { pageMeta, type PageMeta } from 'src/data/seo';
 import { authState, hasRole, initAuth } from 'src/services/auth';
+import { installSnapshot, recordMeta } from 'src/services/prerender';
 import routes from './routes';
+
+/** Sets <meta>, <link> and og: tags in the head, adding or removing them as needed. */
+function setHeadTag(selector: string, tag: 'meta' | 'link', attrs: Record<string, string> | null) {
+  let el = document.head.querySelector<HTMLElement>(selector);
+  if (!attrs) {
+    el?.remove();
+    return;
+  }
+  if (!el) {
+    el = document.createElement(tag);
+    document.head.appendChild(el);
+  }
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+}
+
+function applyMeta(meta: PageMeta) {
+  document.title = meta.title;
+  setHeadTag('meta[name="description"]', 'meta', { name: 'description', content: meta.description });
+  setHeadTag('meta[property="og:title"]', 'meta', { property: 'og:title', content: meta.title });
+  setHeadTag('meta[property="og:description"]', 'meta', { property: 'og:description', content: meta.description });
+  setHeadTag('meta[property="og:url"]', 'meta', meta.canonical ? { property: 'og:url', content: meta.canonical } : null);
+  setHeadTag('link[rel="canonical"]', 'link', meta.canonical ? { rel: 'canonical', href: meta.canonical } : null);
+  setHeadTag('meta[name="robots"]', 'meta', meta.noindex ? { name: 'robots', content: 'noindex' } : null);
+  recordMeta(meta);
+}
 
 export default defineRouter(function () {
   const createHistory = import.meta.env.QUASAR_VUE_ROUTER_MODE === 'history' ? createWebHistory : createWebHashHistory;
@@ -28,10 +57,22 @@ export default defineRouter(function () {
     return true;
   });
 
+  // Title, description and canonical for search engines and link previews;
+  // scripts/prerender.ts bakes the same tags into each page's HTML.
   router.afterEach((to) => {
-    const title = to.meta.title;
-    document.title = title ? `${title}｜建中班聯會` : '建中班聯會｜臺北市立建國高級中學班聯會';
+    const unit = to.name === 'unit' ? unitOf(to.params.unit as string) : undefined;
+    applyMeta(
+      pageMeta({
+        name: unit || to.name !== 'unit' ? to.name : 'not-found',
+        path: to.path,
+        title: to.meta.title,
+        description: to.meta.description,
+        unit: unit && { name: unit.name, about: UNIT_ABOUT[unit.key]?.[0] ?? '' },
+      }),
+    );
   });
+
+  installSnapshot(router);
 
   return router;
 });

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Quasar v2 (Quasar CLI, @quasar/app-vite) + Vue 3 + TypeScript + SCSS, as the user asked. Firebase project `cksc-main` (Google sign-in + Firestore; Storage optional). Hosted on GitHub Pages at www.cksc.tw (SPA with a 404.html fallback), deployed by GitHub Actions. No Cloud Functions: everything is enforced in `firestore.rules`.
+Quasar v2 (Quasar CLI, @quasar/app-vite) + Vue 3 + TypeScript + SCSS, as the user asked. Firebase project `cksc-main` (Google sign-in + Firestore; Storage optional). Hosted on GitHub Pages at www.cksc.tw (SPA with a 404.html fallback; public pages are pre-rendered to HTML at build time), deployed by GitHub Actions. No Cloud Functions: everything is enforced in `firestore.rules`.
 
 ## Users
 

@@ -6,7 +6,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-  # Daily rebuild so sitemap.xml follows content edited in the staff console.
+  # Daily rebuild so sitemap.xml and the pre-rendered pages follow content
+  # edited in the staff console.
   schedule:
     - cron: '0 18 * * *' # 02:00 in Taipei
 
@@ -77,6 +78,9 @@ jobs:
       - name: Run sitemap tests
         run: npm run test:sitemap
 
+      - name: Run pre-render tests
+        run: npm run test:prerender
+
       - name: Read GitHub Pages configuration
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         id: pages
@@ -87,6 +91,9 @@ jobs:
           # Production follows the Pages URL: "/" on the www.cksc.tw custom domain,
           # "/<repo>/" on github.io. Pull requests build the project path.
           BASE_PATH: ${{ steps.pages.outcome == 'success' && format('{0}/', steps.pages.outputs.base_path) || format('/{0}/', github.event.repository.name) }}
+          # Pull requests fail if any page can't be pre-rendered. Deploys keep
+          # going and leave such a page to the app shell (scripts/prerender.ts).
+          PRERENDER_STRICT: ${{ github.event_name == 'pull_request' && '1' || '0' }}
         run: npm run build
 
       - name: Upload GitHub Pages artifact

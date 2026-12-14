@@ -3,7 +3,7 @@
 // plain Node. scripts/generate-sitemap.ts fetches the content and writes files.
 import type { DocKind, DocShelf, UnitKey } from '../src/types/models';
 
-export const SITE_URL = 'https://www.cksc.tw';
+export { SITE_URL } from '../src/data/seo.ts';
 
 /**
  * Public pages without route parameters, as in src/router/routes.ts.

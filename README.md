@@ -61,11 +61,12 @@ Then open `/admin`.
 ```sh
 npm run typecheck
 npm run test:rules   # security rules, in the Firestore emulator (needs Java)
-npm run test:sitemap # sitemap pages and output
-npm run build        # writes dist/spa, with 404.html, sitemap.xml and robots.txt
+npm run test:sitemap   # sitemap pages and output
+npm run test:prerender # page titles, canonical links and pre-rendered HTML
+npm run build          # writes dist/spa, with 404.html, sitemap.xml, robots.txt and a pre-rendered file per public page
 ```
 
-The GitHub Actions workflow runs all four on every pull request and push to `main`.
+The GitHub Actions workflow runs all five on every pull request and push to `main`.
 
 ## One-time Firebase setup (`cksc-main`)
 
@@ -92,6 +93,8 @@ The first developer can load labelled sample content from **網站設定 → 開
 ## Deploying (GitHub Pages)
 
 [.github/workflows/deploy.yml](.github/workflows/deploy.yml) builds and deploys every push to `main`, and once a day so `sitemap.xml` follows content edited in the staff console. The sitemap lists the public pages, one per unit, with `lastmod` from the published content in Firestore (`scripts/generate-sitemap.ts`). Add a new public page to `STATIC_PATHS` in `scripts/sitemap.ts`; the sitemap test fails until you do.
+
+The build also pre-renders every page in the sitemap (`scripts/prerender.ts`): it opens each one in headless Chrome, waits for its Firestore reads, and saves the result as `events.html`, `org/it.html` and so on, with the page's own title, description and canonical link on www.cksc.tw (from the route's `meta` and `src/data/seo.ts`). GitHub Pages serves `/events` from `events.html` with status 200, so search engines read each page's text without running JavaScript; the app then starts on top of that HTML and reads fresh data. Staff pages and unknown addresses still get the `404.html` app shell. A page whose data fails to load stays on the shell; pull requests fail in that case, deploys carry on. Locally the step needs Chrome (`CHROME_PATH` if it isn't found) and is skipped with a warning without it; `PRERENDER=0` skips it.
 
 1. **Settings → Pages → Source**: GitHub Actions.
 2. **Settings → Pages → Custom domain**: `www.cksc.tw`, then enable **Enforce HTTPS** once the certificate is issued.

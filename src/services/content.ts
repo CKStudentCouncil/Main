@@ -24,6 +24,7 @@ import {
 import { auth, db } from 'boot/firebase';
 import { DEFAULT_SETTINGS, UNITS } from 'src/data/org';
 import { ensureVisitor, staffName } from 'src/services/auth';
+import { track } from 'src/services/prerender';
 import { newReference } from 'src/utils/reference';
 import type {
   Announcement,
@@ -94,7 +95,7 @@ let settingsTask: Promise<void> | null = null;
 
 export function loadSettings(force = false): Promise<void> {
   if (!settingsTask || force) {
-    settingsTask = getDoc(doc(db, 'settings', 'site'))
+    settingsTask = track(getDoc(doc(db, 'settings', 'site')))
       .then((snap) => {
         if (snap.exists()) {
           const data = snap.data() as Partial<SiteSettings>;
@@ -140,7 +141,7 @@ export async function listAnnouncements(opts: {
   constraints.push(orderBy('publishedAt', 'desc'));
   if (opts.after) constraints.push(startAfter(opts.after));
   constraints.push(limit(size));
-  const snap = await getDocs(query(collection(db, 'announcements'), ...constraints));
+  const snap = await track(getDocs(query(collection(db, 'announcements'), ...constraints)));
   return {
     items: rows<Announcement>(snap),
     cursor: snap.docs.length === size ? (snap.docs[snap.docs.length - 1] ?? null) : null,
@@ -157,7 +158,7 @@ export async function latestAnnouncements(count: number): Promise<Announcement[]
 
 export async function getAnnouncement(id: string): Promise<Announcement | null> {
   try {
-    const snap = await getDoc(doc(db, 'announcements', id));
+    const snap = await track(getDoc(doc(db, 'announcements', id)));
     return snap.exists() ? ({ id: snap.id, ...snap.data() } as Announcement) : null;
   } catch {
     // Drafts are unreadable to visitors; treat as not found.
@@ -194,7 +195,7 @@ export async function listEvents(when: 'upcoming' | 'past', size = 50): Promise<
           orderBy('startAt', 'desc'),
           limit(size),
         );
-  return rows<CouncilEvent>(await getDocs(q));
+  return rows<CouncilEvent>(await track(getDocs(q)));
 }
 
 export type EventInput = Omit<CouncilEvent, 'id' | 'createdAt' | 'updatedAt' | 'createdBy' | 'updatedBy'>;
@@ -207,7 +208,7 @@ export function saveEvent(id: string | null, data: EventInput): Promise<string> 
 
 export async function listDocuments(): Promise<CouncilDocument[]> {
   const q = query(collection(db, 'documents'), where('status', '==', 'published'), orderBy('date', 'desc'), limit(300));
-  return rows<CouncilDocument>(await getDocs(q));
+  return rows<CouncilDocument>(await track(getDocs(q)));
 }
 
 export type DocumentInput = Omit<CouncilDocument, 'id' | 'createdAt' | 'updatedAt' | 'createdBy' | 'updatedBy'>;
@@ -257,7 +258,7 @@ export function sortOfficers(list: Officer[]): Officer[] {
 export async function listOfficers(term: string, unit?: UnitKey): Promise<Officer[]> {
   const constraints: QueryConstraint[] = [where('term', '==', term)];
   if (unit) constraints.push(where('unit', '==', unit));
-  return sortOfficers(rows<Officer>(await getDocs(query(collection(db, 'officers'), ...constraints))));
+  return sortOfficers(rows<Officer>(await track(getDocs(query(collection(db, 'officers'), ...constraints)))));
 }
 
 export type OfficerInput = Omit<Officer, 'id' | 'createdAt' | 'updatedAt' | 'createdBy' | 'updatedBy'>;
