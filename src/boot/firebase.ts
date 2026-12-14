@@ -11,6 +11,7 @@ import {
 } from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 import { FIREBASE_CONFIG } from 'src/data/firebase';
+import { prerendering } from 'src/services/prerender';
 
 export const firebaseApp = initializeApp(FIREBASE_CONFIG);
 
@@ -39,8 +40,9 @@ if (import.meta.env.DEV && import.meta.env.USE_EMULATORS === '1') {
 
 export default defineBoot(() => {
   // Analytics only in production builds, loaded after first paint so it never
-  // delays the page; it is skipped where the browser does not support it.
-  if (import.meta.env.PROD) {
+  // delays the page; it is skipped where the browser does not support it,
+  // and while the build pre-renders pages, which are not visits.
+  if (import.meta.env.PROD && !prerendering) {
     const start = () => {
       void import('firebase/analytics').then(async ({ getAnalytics, isSupported }) => {
         if (await isSupported()) getAnalytics(firebaseApp);

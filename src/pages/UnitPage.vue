@@ -130,7 +130,6 @@ watch(
   unit,
   async (u) => {
     if (!u) return;
-    document.title = `${u.name}｜建中班聯會`;
     officers.value = null;
     // news.value = null;
     await loadSettings();
