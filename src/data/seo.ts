@@ -12,12 +12,20 @@ export const DEFAULT_TITLE = '建中班聯會｜臺北市立建國高級中學�
 export const DEFAULT_DESCRIPTION =
   '臺北市立建國高級中學班聯會官方網站：近期活動、行政部門、班代大會與評議委員會的組織與幹部、預決算與刊物，以及學生申訴窗口。';
 
+
+export interface Crumb {
+  name: string;
+  url: string;
+}
+
 export interface PageMeta {
   title: string;
   description: string;
   /** Absolute canonical address, or null for pages that should not be indexed. */
   canonical: string | null;
   noindex: boolean;
+  /** Home, then the page's parents, then the page; empty for home and unindexed pages. */
+  breadcrumbs: Crumb[];
 }
 
 export interface PageInput {
@@ -49,10 +57,71 @@ export function pageMeta(page: PageInput): PageMeta {
   const name = typeof page.name === 'string' ? page.name : '';
   const noindex = !name || name === 'not-found' || name.startsWith('admin');
   const title = page.unit?.name ?? page.title;
+  const canonical = noindex ? null : canonicalUrl(page.path);
+  const breadcrumbs: Crumb[] = [];
+  if (canonical && title) {
+    breadcrumbs.push({ name: '首頁', url: canonicalUrl('/') });
+    if (page.unit) breadcrumbs.push({ name: '組織', url: canonicalUrl('/org') });
+    breadcrumbs.push({ name: title, url: canonical });
+  }
   return {
     title: title ? `${title}｜${SITE_NAME}` : DEFAULT_TITLE,
     description: clip(page.unit?.about || page.description || DEFAULT_DESCRIPTION),
-    canonical: noindex ? null : canonicalUrl(page.path),
+    canonical,
     noindex,
+    breadcrumbs,
   };
+}
+
+const ORG_ID = `${SITE_URL}/#organization`;
+
+/**
+ * schema.org data for search results: who runs the site (Organization), the
+ * site's name (WebSite, which Google shows above the result) and the page's
+ * place in the site (BreadcrumbList).
+ */
+export function structuredData(meta: PageMeta): Record<string, unknown> {
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'Organization',
+      '@id': ORG_ID,
+      name: '臺北市立建國高級中學班聯會',
+      alternateName: [SITE_NAME, 'CKSC'],
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/apple-touch-icon.png`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '南海路56號',
+        addressLocality: '中正區',
+        addressRegion: '臺北市',
+        addressCountry: 'TW',
+      },
+      parentOrganization: {
+        '@type': 'HighSchool',
+        name: '臺北市立建國高級中學',
+        url: 'https://www.ck.tp.edu.tw/',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      alternateName: ['臺北市立建國高級中學班聯會', 'CKSC'],
+      url: `${SITE_URL}/`,
+      inLanguage: 'zh-Hant-TW',
+      publisher: { '@id': ORG_ID },
+    },
+  ];
+  if (meta.breadcrumbs.length) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: meta.breadcrumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+/** JSON for a <script type="application/ld+json">, safe to put inside HTML. */
+export function structuredDataJson(meta: PageMeta): string {
+  return JSON.stringify(structuredData(meta)).replace(/</g, '\\u003c');
 }

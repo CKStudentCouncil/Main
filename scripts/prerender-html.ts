@@ -1,7 +1,7 @@
-// Turns a rendered page into a static HTML file for GitHub Pages. No runtime
-// imports, so tests can run it with plain Node. scripts/prerender.ts does the
-// rendering and writing.
-import type { PageMeta } from '../src/data/seo.ts';
+// Turns a rendered page into a static HTML file for GitHub Pages. Its only
+// runtime import is src/data/seo.ts, which has none, so tests can run it with
+// plain Node. scripts/prerender.ts does the rendering and writing.
+import { structuredDataJson, type PageMeta } from '../src/data/seo.ts';
 
 export interface RenderedPage {
   /** Route path without the deploy base, e.g. /org/it. */
@@ -36,6 +36,7 @@ const OWNED_TAGS = [
   /<title>[\s\S]*?<\/title>/gi,
   /<meta\s[^>]*\b(?:name|property)=["']?(?:description|robots|og:title|og:description|og:url)["']?[\s>][^>]*>/gi,
   /<link\s[^>]*\brel=["']?canonical["']?[\s>][^>]*>/gi,
+  /<script\s[^>]*\btype=["']?application\/ld\+json["']?[^>]*>[\s\S]*?<\/script>/gi,
 ];
 const APP_ROOT = /<div\s+id=["']?q-app["']?\s*>\s*<\/div>/i;
 
@@ -51,6 +52,7 @@ function headTags(meta: PageMeta): string {
     tags.push(`<meta property="og:url" content="${escapeHtml(meta.canonical)}">`);
   }
   if (meta.noindex) tags.push('<meta name="robots" content="noindex">');
+  else tags.push(`<script type="application/ld+json" id="ld-json">${structuredDataJson(meta)}</script>`);
   return tags.join('');
 }
 
