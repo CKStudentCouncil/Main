@@ -204,22 +204,34 @@ main {
   inset: 0;
   z-index: 55;
   padding-top: calc(var(--header-h) + env(safe-area-inset-top) + 12px);
+  // The ghost drawing hangs off the right edge; clip it instead of letting
+  // the menu scroll sideways (overflow-y: auto alone makes x auto too).
+  overflow-x: hidden;
   overflow-y: auto;
-  animation: menu-in 0.35s var(--ease-out);
 
   @include regular {
     display: none;
   }
 }
 
-@keyframes menu-in {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
+// <Transition name="menu">: the board rolls down to open and back up to close.
+.menu-enter-active {
+  transition: clip-path 0.35s var(--ease-out);
+}
 
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+.menu-leave-active {
+  transition: clip-path 0.25s var(--ease-out);
+}
+
+// Both ends must be inset() shapes: clip-path can't interpolate from none.
+.menu-enter-to,
+.menu-leave-from {
+  clip-path: inset(0 0 0 0);
+}
+
+.menu-enter-from,
+.menu-leave-to {
+  clip-path: inset(0 0 100% 0);
 }
 
 .menu-ghost {

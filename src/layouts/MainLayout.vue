@@ -39,24 +39,26 @@
       </div>
     </header>
 
-    <nav v-if="menuOpen" id="site-menu" ref="menu" class="site-menu board" aria-label="選單" @keydown.esc="closeMenu">
-      <img class="board-ghost menu-ghost" :src="lines" alt="" />
-      <div class="container menu-inner">
-        <router-link
-          v-for="tab in MENU"
-          :key="tab.label"
-          :to="tab.to"
-          class="menu-link"
-          :aria-current="active === tab.key ? 'page' : undefined"
-        >
-          {{ tab.label }}
-        </router-link>
-        <p class="menu-head">班聯會的系統</p>
-        <div class="menu-systems">
-          <a v-for="s in SYSTEMS" :key="s.url" :href="s.url" target="_blank" rel="noopener noreferrer">{{ s.name }}</a>
+    <Transition name="menu">
+      <nav v-if="menuOpen" id="site-menu" ref="menu" class="site-menu board" aria-label="選單" @keydown.esc="closeMenu">
+        <img class="board-ghost menu-ghost" :src="lines" alt="" />
+        <div class="container menu-inner">
+          <router-link
+            v-for="tab in MENU"
+            :key="tab.label"
+            :to="tab.to"
+            class="menu-link"
+            :aria-current="active === tab.key ? 'page' : undefined"
+          >
+            {{ tab.label }}
+          </router-link>
+          <p class="menu-head">班聯會的系統</p>
+          <div class="menu-systems">
+            <a v-for="s in SYSTEMS" :key="s.url" :href="s.url" target="_blank" rel="noopener noreferrer">{{ s.name }}</a>
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </Transition>
 
     <main id="main" tabindex="-1">
       <router-view />
