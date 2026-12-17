@@ -138,6 +138,21 @@
   color: var(--chalk);
 }
 
+.history-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--term-gold) !important;
+
+  .q-icon {
+    font-size: 20px;
+  }
+}
+
 // The board hands straight over to the photograph.
 .history + .arcade {
   margin-top: 0;

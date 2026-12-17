@@ -132,6 +132,7 @@ const MENU = [
   { key: 'home', label: '首頁', to: { name: 'home' } },
   ...TABS,
   { key: 'officers', label: '幹部名單', to: { name: 'officers' } },
+  { key: 'history', label: '會史', to: { name: 'history' } },
   { key: 'complaint', label: '申訴窗口', to: { name: 'complaint' } },
 ] as const;
 

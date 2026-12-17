@@ -42,6 +42,9 @@
             <span class="tl-text">{{ item.text }}</span>
           </li>
         </ol>
+        <router-link class="history-more" :to="{ name: 'history' }">
+          閱讀完整會史<q-icon :name="symRoundedChevronRight" />
+        </router-link>
       </div>
     </section>
 

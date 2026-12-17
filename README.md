@@ -13,6 +13,7 @@ Public pages, in Traditional Chinese:
 - **活動** (`/events`): upcoming and past events grouped by month.
 - **組織** (`/org`, `/org/:unit`): the executive's seven departments, the chair, the secretary and the election committee, plus 班代大會 and 評議委員會, with duties quoted from the council's laws on [law.cksc.tw](https://law.cksc.tw).
 - **幹部名單** (`/officers`): officers for each term. ED001 Article 9 requires this to be public.
+- **會史** (`/history`): the council's history, one PDF (`public/cksc-history.pdf`) with its table of contents. For a new edition, replace the file and update `src/data/history.ts`.
 - **預決算** (`/finance`): budgets and accounts (ED001 Articles 8–10).
 - **刊物** (`/publications`): council publications.
 - **申訴窗口** (`/complaint`): any student can file a complaint, anonymously or by name, without a Google account. They can come back on the same device to read the council's reply.

@@ -10,7 +10,7 @@ export { SITE_URL } from '../src/data/seo.ts';
  * /org/:unit is added once per unit. tests/sitemap.test.mjs checks this list
  * against the router, so a new public page fails the test until it is added.
  */
-export const STATIC_PATHS = ['/', '/events', '/org', '/officers', '/finance', '/publications', '/about', '/complaint'] as const;
+export const STATIC_PATHS = ['/', '/events', '/org', '/officers', '/history', '/finance', '/publications', '/about', '/complaint'] as const;
 
 /** When each kind of content was last saved (updatedAt, else createdAt). */
 export interface ContentStamps {
@@ -53,6 +53,8 @@ export function sitemapPages(opts: {
     '/events': latest(events),
     '/org': latest([settings]),
     '/officers': latest([settings, ...allOfficers]),
+    // A PDF in the repository, not Firestore content.
+    '/history': null,
     '/finance': latest(shelf('finance')),
     '/publications': latest(shelf('publications')),
     '/about': latest([settings]),

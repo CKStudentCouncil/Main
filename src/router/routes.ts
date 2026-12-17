@@ -60,6 +60,16 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
+        path: 'history',
+        name: 'history',
+        component: () => import('pages/HistoryPage.vue'),
+        meta: {
+          title: '會史',
+          tab: 'org',
+          description: '建中班聯會會史：1966 年至今的大事年表、組織與法制沿革、歷屆正副主席、行政部門、班代大會、評議委員會與選舉委員會，可閱讀全文 PDF。',
+        },
+      },
+      {
         path: 'finance',
         name: 'finance',
         component: () => import('pages/DocumentsPage.vue'),
