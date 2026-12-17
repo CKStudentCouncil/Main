@@ -35,7 +35,8 @@ jobs:
           node-version: '24'
           cache: npm
 
-      # The Firestore emulator runs on Java.
+      # The Firestore emulator runs on Java. firebase-tools 16 needs Java 25, so
+      # move java-version and the firebase-tools version below together.
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
@@ -45,7 +46,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci
-          npm install --global firebase-tools
+          npm install --global firebase-tools@15
 
       - name: Run rules tests
         run: npm run test:rules

@@ -41,7 +41,7 @@ npm run dev
 
 ### Against local emulators (recommended)
 
-You need Java 21 or later and the Firebase CLI (`npm install --global firebase-tools`).
+You need Java 21 or later and the Firebase CLI (`npm install --global firebase-tools@15`; version 16 needs Java 25).
 
 ```sh
 firebase emulators:start --project cksc-main   # terminal 1
